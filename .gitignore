@@ -1,0 +1,62 @@
+# Dependencies
+node_modules/
+node_modules.bun
+
+# Build outputs (Bun, TypeScript, React, Vite, Next.js)
+dist/
+dist-ssr/
+build/
+out/
+.next/
+*.tsbuildinfo
+
+# Environment variables & local overrides
+.env
+.env.local
+.env.*.local
+
+# Bun & local databases
+*.sqlite
+*.sqlite3
+*.db
+
+# Logs & runtime data
+logs/
+*.log
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Testing & coverage
+coverage/
+*.lcov
+.nyc_output
+
+# Caches & temporary files
+.cache/
+.eslintcache
+.stylelintcache
+.vite/
+.turbo/
+
+# IDEs & OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
+# Python (Backend)
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
