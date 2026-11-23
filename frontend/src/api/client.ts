@@ -1,6 +1,5 @@
 const BASE_URL = import.meta.env.VITE_API_URL;
 
-
 export function getToken(): string | null {
     return localStorage.getItem('token')
 }
@@ -10,7 +9,6 @@ export function setToken(token: string): void {
 export function clearToken(): void {
     localStorage.removeItem('token')
 }
-
 export async function apiFetch<T>(
     path: string,
     options: RequestInit = {},
@@ -32,5 +30,4 @@ export async function apiFetch<T>(
         return undefined as T;
     }
     return res.json() as T
-
 }

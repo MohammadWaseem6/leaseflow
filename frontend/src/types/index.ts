@@ -18,7 +18,7 @@ export type Property = {
 }
 export type Tenant = {
     id: string,
-    propery_id: string,
+    property_id: string,
     name: string,
     phone: string,
     lease_start: string,
