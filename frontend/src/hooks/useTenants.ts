@@ -1,11 +1,6 @@
 import { useEffect, useState } from 'react';
-import {
-  getTenants,
-  createTenant,
-  updateTenant,
-  deleteTenant,
-} from '../api/tenants';
 import type { Tenant } from '../types';
+import { getTenants, createTenant, updateTenant, deleteTenant } from '../api/tenants';
 
 const useTenants = () => {
   const [tenants, setTenants] = useState<Tenant[]>([]);
@@ -46,10 +41,7 @@ const useTenants = () => {
     }
   };
 
-  const edit = async (
-    id: string,
-    data: Partial<Omit<Tenant, 'id'>>
-  ) => {
+  const edit = async (id: string, data: Partial<Omit<Tenant, 'id'>>) => {
     try {
       await updateTenant(id, data);
       await load();
