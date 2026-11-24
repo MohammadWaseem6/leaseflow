@@ -3,14 +3,14 @@ export type User = {
     email: string,
     name: string
 }
-export type propertyType = 'aparment' | 'house' | 'shop'
+export type PropertyType = 'aparment' | 'house' | 'shop'
 
 export type Property = {
     id: string,
     owner_id: string,
     name: string,
     address: string,
-    type: propertyType,
+    type: PropertyType,
     rent: string,
     image_url: string | null;
     notes: string | null
