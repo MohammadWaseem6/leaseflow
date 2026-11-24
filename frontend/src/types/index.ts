@@ -25,7 +25,7 @@ export type Tenant = {
     lease_end: string,
     rent_paid: boolean
 }
-export type Payemnt = {
+export type Payment = {
     id: string,
     tenent_id: string,
     amount: string,
