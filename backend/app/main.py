@@ -41,3 +41,9 @@ def create_property(property: PropertyCreate):
     }
     properties_db.append(new_property)
     return new_property
+
+@app.delete("/properties/{property_id}", status_code=204)
+def delete_property(property_id: str):
+    global properties_db
+    properties_db = [p for p in properties_db if p["id"] != property_id]
+    return None
