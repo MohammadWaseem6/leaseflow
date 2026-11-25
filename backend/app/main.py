@@ -1,0 +1,43 @@
+import uuid
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from app.schemas.property import PropertyCreate, PropertyResponse
+
+app = FastAPI(title="LeaseFlow API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+properties_db = [
+    {
+        "id": "1",
+        "owner_id": "u1",
+        "name": "Sunset Apartments",
+        "address": "123 Main St",
+        "type": "apartment",
+        "rent": 1200.0,
+        "image_url": None,
+        "notes": None,
+    },
+]
+
+
+@app.get("/properties", response_model=list[PropertyResponse])
+def get_properties():
+    return properties_db
+
+
+@app.post("/properties", response_model=PropertyResponse)
+def create_property(property: PropertyCreate):
+    new_property = {
+        "id": str(uuid.uuid4()),
+        "owner_id": "u1",
+        **property.model_dump(),
+    }
+    properties_db.append(new_property)
+    return new_property
