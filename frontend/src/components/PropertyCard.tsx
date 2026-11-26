@@ -1,4 +1,5 @@
 import type { Property } from '../types';
+import { Button } from '@/components/ui/button';
 
 const PropertyCard = ({
   property,
@@ -9,29 +10,18 @@ const PropertyCard = ({
 }) => {
   return (
     <div className="p-4 border rounded-lg mb-4">
-      {property.image_url && (
-        <img
-          src={property.image_url}
-          alt={property.name}
-          className="w-full h-40 object-cover rounded mb-3"
-        />
-      )}
-
       <h2 className="text-xl font-semibold">{property.name}</h2>
       <p className="text-gray-600">{property.address}</p>
       <p className="text-sm text-gray-500 capitalize">{property.type}</p>
       <p className="font-medium">${property.rent}/month</p>
 
-      {property.notes && (
-        <p className="text-sm text-gray-500 mt-2">{property.notes}</p>
-      )}
-
-      <button
+      <Button
+        variant="destructive"
+        className="mt-3"
         onClick={() => remove(property.id)}
-        className="mt-3 bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600"
       >
         Delete
-      </button>
+      </Button>
     </div>
   );
 };

@@ -2,7 +2,7 @@
 import { apiFetch } from '../api/client';
 import type { Property } from "../types"
 
-
+// getProperties() calls apiFetch with the path. apiFetch builds the full URL with the base, fetches, checks if it succeeded, and returns the parsed JSON.
 export const getProperties = () =>
     apiFetch<Property[]>('/properties')
 

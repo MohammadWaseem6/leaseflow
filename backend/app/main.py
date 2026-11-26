@@ -1,6 +1,6 @@
 import uuid
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.cors import CORSMiddleware 
 from app.schemas.property import PropertyCreate, PropertyResponse
 
 app = FastAPI(title="LeaseFlow API")
@@ -26,7 +26,7 @@ properties_db = [
     },
 ]
 
-
+# When the browser sends GET to /properties, FastAPI runs this function, which returns the list, and FastAPI converts it to JSON.
 @app.get("/properties", response_model=list[PropertyResponse])
 def get_properties():
     return properties_db
