@@ -19,7 +19,7 @@ export const createProperty =
 export const updateProperty = (
     id: string,
     data: Partial<Omit<Property, 'id' | 'owner_id'>>
-) => apiFetch<Property>(`/property/${id}`, {
+) => apiFetch<Property>(`/properties/${id}`, {
     method: "PUT",
     body: JSON.stringify(data)
 })

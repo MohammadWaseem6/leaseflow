@@ -1,31 +1,41 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import type { Property, PropertyType } from '../types'
 
 const PropertyForm = ({
-  onAdd
+  initialData,
+  onSubmit
 }: {
-  onAdd: (data: Omit<Property, 'id' | 'owner_id'>) => Promise<void>
+  initialData?: Property
+  onSubmit: (data: Omit<Property, 'id' | 'owner_id'>) => Promise<void>
 }) => {
-  const [name, setName] = useState<string>('')
-  const [address, setAddress] = useState<string>('')
-  const [type, setType] = useState<PropertyType>('aparment')
-  const [rent, setRent] = useState<string>('')
-  const [image_url, setImageUrl] = useState<string>('')
-  const [notes, setNotes] = useState<string>('')
+  const [name, setName] = useState<string>(initialData?.name ?? '')
+  const [address, setAddress] = useState<string>(initialData?.address ?? '')
+  const [type, setType] = useState<PropertyType>(
+    initialData?.type ?? 'apartment'
+  )
+  const [rent, setRent] = useState<string>(
+    initialData ? String(initialData.rent) : ''
+  )
+  const [image_url, setImageUrl] = useState<string>(
+    initialData?.image_url ?? ''
+  )
+  const [notes, setNotes] = useState<string>(initialData?.notes ?? '')
 
   const handleSubmit = async () => {
     if (name.trim() === '' || address.trim() === '') return
-    await onAdd({
+
+    await onSubmit({
       name,
       address,
       type,
-      rent ,// Number(rent)
+      rent: String(rent),
       image_url: image_url || null,
       notes: notes || null
     })
+
     setName('')
     setAddress('')
-    setType('aparment')
+    setType('apartment')
     setRent('')
     setImageUrl('')
     setNotes('')
@@ -35,16 +45,12 @@ const PropertyForm = ({
     <>
       <input
         value={name}
-        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-          setName(e.target.value)
-        }
+        onChange={e => setName(e.target.value)}
         placeholder='Name'
       />
       <input
         value={address}
-        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-          setAddress(e.target.value)
-        }
+        onChange={e => setAddress(e.target.value)}
         placeholder='Address'
       />
       <select
@@ -58,26 +64,20 @@ const PropertyForm = ({
       <input
         type='number'
         value={rent}
-        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-          setRent(e.target.value)
-        }
+        onChange={e => setRent(e.target.value)}
         placeholder='Monthly rent'
       />
       <input
         value={image_url}
-        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-          setImageUrl(e.target.value)
-        }
+        onChange={e => setImageUrl(e.target.value)}
         placeholder='Image URL'
       />
       <textarea
         value={notes}
-        onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
-          setNotes(e.target.value)
-        }
+        onChange={e => setNotes(e.target.value)}
         placeholder='Notes'
       />
-      <button onClick={handleSubmit}>Add Property</button>
+      <button onClick={handleSubmit}>Save</button>
     </>
   )
 }

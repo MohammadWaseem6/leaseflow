@@ -12,7 +12,7 @@ export const createPayment = (data: Omit<Payment, 'id'>) =>
         method: 'POST',
         body: JSON.stringify(data)
     })
-
+ 
 export const deletePayment = (id: string) =>
     apiFetch<void>(`/payments/${id}`, {
         method: "DELETE"

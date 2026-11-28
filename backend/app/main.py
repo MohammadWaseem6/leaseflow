@@ -1,4 +1,5 @@
 import uuid
+from fastapi import HTTPException
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware 
 from app.schemas.property import PropertyCreate, PropertyResponse
@@ -47,3 +48,19 @@ def delete_property(property_id: str):
     global properties_db
     properties_db = [p for p in properties_db if p["id"] != property_id]
     return None
+
+
+@app.put("/properties/{property_id}", response_model=PropertyResponse)
+def update_property(property_id: str, property: PropertyCreate):
+    global properties_db
+    for i, p in enumerate(properties_db): 
+        # enumerate gives you both the index and the value:
+        if p["id"] == property_id:
+            updated = {
+                **property.model_dump(),
+                "id": property_id,
+                "owner_id": p["owner_id"],
+            }
+            properties_db[i] = updated
+            return updated
+    raise HTTPException(status_code=404, detail="Property not found")

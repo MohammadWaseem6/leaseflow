@@ -11,24 +11,30 @@ import PropertyForm from './PropertyForm';
 import type { Property } from '../types';
 
 const PropertyDialog = ({
-  onAdd,
+  property,
+  onSave,
 }: {
-  onAdd: (data: Omit<Property, 'id' | 'owner_id'>) => Promise<void>;
+  property?: Property;
+  onSave: (data: Omit<Property, 'id' | 'owner_id'>) => Promise<void>;
 }) => {
   const [open, setOpen] = useState(false);
+  const isEdit = !!property;
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button>+ Add Property</Button>
+        <Button variant={isEdit ? 'outline' : 'default'}>
+          {isEdit ? 'Edit' : '+ Add Property'}
+        </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Add Property</DialogTitle>
+          <DialogTitle>{isEdit ? 'Edit Property' : 'Add Property'}</DialogTitle>
         </DialogHeader>
         <PropertyForm
-          onAdd={async (data) => {
-            await onAdd(data);
+          initialData={property}
+          onSubmit={async (data) => {
+            await onSave(data);
             setOpen(false);
           }}
         />
