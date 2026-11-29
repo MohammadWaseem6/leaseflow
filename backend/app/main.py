@@ -3,6 +3,7 @@ from fastapi import HTTPException
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware 
 from app.schemas.property import PropertyCreate, PropertyResponse
+from app.schemas.tenant  import TenantCreate,TenantResponse
 
 app = FastAPI(title="LeaseFlow API")
 
@@ -26,6 +27,7 @@ properties_db = [
         "notes": None,
     },
 ]
+tenant_db=[]
 
 # When the browser sends GET to /properties, FastAPI runs this function, which returns the list, and FastAPI converts it to JSON.
 @app.get("/properties", response_model=list[PropertyResponse])
@@ -64,3 +66,24 @@ def update_property(property_id: str, property: PropertyCreate):
             properties_db[i] = updated
             return updated
     raise HTTPException(status_code=404, detail="Property not found")
+
+# TENANT ENDPOINTS
+# TENANT ENDPOINTS
+@app.get('/tenants', response_model=list[TenantResponse])
+def get_tenants():
+    return tenant_db
+
+
+@app.post('/tenants', response_model=TenantResponse)
+def create_tenant(tenant: TenantCreate):
+    new_tenant = {
+        'id': str(uuid.uuid4()),
+        **tenant.model_dump(),
+    }
+    tenant_db.append(new_tenant)
+    return new_tenant
+
+
+@app.get('/properties/{property_id}/tenants', response_model=list[TenantResponse])
+def get_tenants_by_property(property_id: str):
+    return [t for t in tenant_db if t["property_id"] == property_id]
