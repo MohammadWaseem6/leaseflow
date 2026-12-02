@@ -7,14 +7,15 @@ import TenantList from './components/tenants/TenantList';
 
 const App = () => {
   const { properties, loading, error, add, remove, edit } = useProperties();
-  
+
   const {
     tenants,
     loading: tenantsLoading,
     error: tenantsError,
     add: addTenant,
   } = useTenants();
-  console.log('tenants in App:', tenants);
+
+  const firstPropertyId = properties[0]?.id;
 
   return (
     <div className="p-8">
@@ -34,7 +35,13 @@ const App = () => {
       <hr className="my-8" />
 
       <h2 className="text-xl font-bold mb-4">All Tenants</h2>
-      <TenantForm propertyId="1" onAdd={addTenant} />
+
+      {firstPropertyId ? (
+        <TenantForm propertyId={firstPropertyId} onAdd={addTenant} />
+      ) : (
+        <p className="text-gray-500">Add a property first to add tenants.</p>
+      )}
+
       {tenantsLoading && <p>Loading tenants...</p>}
       {tenantsError && <p className="text-red-600">Error: {tenantsError}</p>}
       <TenantList tenants={tenants} />

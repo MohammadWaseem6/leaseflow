@@ -21,10 +21,21 @@ export async function apiFetch<T>(
             ...options.headers,
         },
     });
-    if (!res.ok) {
-        const error = await res.json().catch(() => ({ detail: 'Request failed' }))
-        throw new Error(error.detail ?? 'Request failed' )
-    }
+  if (!res.ok) {
+  const body = await res.json().catch(() => ({ detail: 'Request failed' }));
+  const detail = body.detail;
+
+  let message = 'Request failed';
+  if (typeof detail === 'string') {
+    message = detail;
+  } else if (Array.isArray(detail)) {
+    message = detail
+      .map((d: any) => `${d.loc?.join('.')}: ${d.msg}`)
+      .join(' | ');
+  }
+
+  throw new Error(message);
+}
     if (res.status === 204) {
         return undefined as T;
     }

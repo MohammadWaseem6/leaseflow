@@ -1,0 +1,120 @@
+<svg class="dark " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1027 899" width="1027" height="899" id="mbe5d85__root" data-diagram-type="flowchart">
+  <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .m-node .m-shape{fill:var(--m-node-fill);stroke:var(--m-node-stroke);stroke-width:1.5px}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .m-edge-label .m-pill-bg,.mercat .m-edge-label .m-shape{fill:var(--m-pill-bg);stroke:var(--m-pill-border);stroke-width:1px}.mercat .m-edge-label .m-label{fill:var(--m-text-sec)}.mercat .m-group .m-shape{fill:var(--m-group-fill);stroke:var(--m-group-stroke);stroke-width:1px}.mercat .m-group .m-frame{fill:none;stroke:var(--m-group-stroke);stroke-width:1px}.mercat .m-group .m-header{fill:var(--m-group-hdr)}.mercat .m-group .m-label{fill:var(--m-group-text)}.mercat .t-label{font-size:13px;font-weight:500}.mercat .t-group{font-size:12px;font-weight:600}.mercat .t-edge{font-size:11px;font-weight:400}</style>
+  <style data-mercat-style="theme-light">#mbe5d85__root{--m-text:#1f1f1f;--m-text-sec:#797979;--m-line:#545454;--m-node-fill:#f8f9fa;--m-node-stroke:#747775;--m-group-fill:#f8f9fa;--m-group-stroke:#747775;--m-group-hdr:#f4f4f4;--m-group-text:#1f1f1f;--m-pill-bg:#fbfbfb;--m-pill-border:#d7d7d7}</style>
+  <style data-mercat-style="theme-dark">#mbe5d85__root.dark{--m-text:#e3e3e3;--m-text-sec:#959595;--m-line:#bfbfbf;--m-node-fill:#2d2e30;--m-node-stroke:#8e918f;--m-group-fill:#2d2e30;--m-group-stroke:#8e918f;--m-group-hdr:#292929;--m-group-text:#e3e3e3;--m-pill-bg:#232323;--m-pill-border:#424242}</style>
+  <style data-mercat-style="type">#mbe5d85__root .m-node .flowchart-divider,#mbe5d85__root .m-group .flowchart-divider{fill:none;stroke:var(--m-node-stroke);stroke-width:1px}#mbe5d85__root .m-group&gt;.m-shape{stroke:none}#mbe5d85__root .m-group&gt;.m-header{fill:var(--m-group-hdr);stroke:none}#mbe5d85__root .m-label.flowchart-subgraph-title{fill:var(--m-text-sec);font-size:12px;font-weight:600}</style>
+  <g class="mercat mercat-flowchart" transform="translate(-35, -35)">
+    <defs>
+      <marker id="mbe5d85__mk-arrow" refX="9.45" refY="3.4" markerWidth="10.8" markerHeight="6.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 0 L 10.8 3.4 L 0 6.8 Z" class="m-marker" fill="var(--m-line)" stroke="none"/>
+      </marker>
+    </defs>
+    <g class="m-node m-group" id="mbe5d85__group__Clients" data-role="container">
+      <rect x="50" y="50" width="495.38" height="121.8" rx="6" ry="6" class="m-shape"/>
+      <path d="M 50 56 Q 50 50, 56 50 L 539.38 50 Q 545.38 50, 545.38 56 L 545.38 78 L 50 78 Z" class="m-header"/>
+      <line x1="50" y1="78" x2="545.38" y2="78" class="flowchart-divider"/>
+      <rect x="50" y="50" width="495.38" height="121.8" rx="6" ry="6" class="m-frame"/>
+      <text x="62" y="64" class="m-label flowchart-subgraph-title t-group" text-anchor="start">Client Layer</text>
+    </g>
+    <g class="m-node m-group" id="mbe5d85__group__Edge" data-role="container">
+      <rect x="70" y="291.8" width="452.49" height="121.8" rx="6" ry="6" class="m-shape"/>
+      <path d="M 70 297.8 Q 70 291.8, 76 291.8 L 516.49 291.8 Q 522.49 291.8, 522.49 297.8 L 522.49 319.8 L 70 319.8 Z" class="m-header"/>
+      <line x1="70" y1="319.8" x2="522.49" y2="319.8" class="flowchart-divider"/>
+      <rect x="70" y="291.8" width="452.49" height="121.8" rx="6" ry="6" class="m-frame"/>
+      <text x="82" y="305.8" class="m-label flowchart-subgraph-title t-group" text-anchor="start">Edge &amp; Delivery</text>
+    </g>
+    <g class="m-node m-group" id="mbe5d85__group__Backend" data-role="container">
+      <rect x="605.38" y="50" width="366.62" height="719.2" rx="6" ry="6" class="m-shape"/>
+      <path d="M 605.38 56 Q 605.38 50, 611.38 50 L 966 50 Q 972 50, 972 56 L 972 78 L 605.38 78 Z" class="m-header"/>
+      <line x1="605.38" y1="78" x2="972" y2="78" class="flowchart-divider"/>
+      <rect x="605.38" y="50" width="366.62" height="719.2" rx="6" ry="6" class="m-frame"/>
+      <text x="617.38" y="64" class="m-label flowchart-subgraph-title t-group" text-anchor="start">Application Layer (Render / Docker)</text>
+    </g>
+    <g class="m-node m-group" id="mbe5d85__group__Data" data-role="container">
+      <rect x="70" y="647.4" width="279.91" height="271.6" rx="6" ry="6" class="m-shape"/>
+      <path d="M 70 653.4 Q 70 647.4, 76 647.4 L 343.91 647.4 Q 349.91 647.4, 349.91 653.4 L 349.91 675.4 L 70 675.4 Z" class="m-header"/>
+      <line x1="70" y1="675.4" x2="349.91" y2="675.4" class="flowchart-divider"/>
+      <rect x="70" y="647.4" width="279.91" height="271.6" rx="6" ry="6" class="m-frame"/>
+      <text x="82" y="661.4" class="m-label flowchart-subgraph-title t-group" text-anchor="start">Persistence &amp; External APIs</text>
+    </g>
+    <g class="m-node m-edge" id="mbe5d85__edge__WebApp__CDN__0" data-role="connector">
+      <path d="M 144.03 151.8 L 144.03 338.45" class="m-path" marker-end="url(#mbe5d85__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="mbe5d85__edge__MagicPortal__CDN__0" data-role="connector">
+      <path d="M 392.51 151.8 L 392.51 247.8 Q 392.51 253.8, 386.51 253.8 L 215.88 253.8 Q 209.88 253.8, 209.88 259.8 L 209.88 338.45" class="m-path" marker-end="url(#mbe5d85__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="mbe5d85__edge__CDN__APIGateway__0" data-role="connector">
+      <path d="M 182.91 393.6 L 182.91 423.6 Q 182.91 429.6, 188.91 429.6 L 708.4 429.6 Q 714.4 429.6, 714.4 435.6 L 714.4 472.25" class="m-path" marker-end="url(#mbe5d85__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="mbe5d85__edge__WebApp__Bucket__0" data-role="connector">
+      <path d="M 206.05 153.15 L 206.05 231.8 Q 206.05 237.8, 212.05 237.8 L 376.04 237.8 Q 382.04 237.8, 382.04 243.8 L 382.04 338.45" class="m-path" marker-start="url(#mbe5d85__mk-arrow)" marker-end="url(#mbe5d85__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="mbe5d85__edge__MagicPortal__Bucket__0" data-role="connector">
+      <path d="M 452.95 151.8 L 452.95 338.45" class="m-path" marker-end="url(#mbe5d85__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="mbe5d85__edge__APIGateway__AuthGuard__0" data-role="connector">
+      <path d="M 740.08 527.4 L 740.08 694.05" class="m-path" marker-end="url(#mbe5d85__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="mbe5d85__edge__AuthGuard__Postgres__0" data-role="connector">
+      <path d="M 752.69 749.2 L 752.69 779.2 Q 752.69 785.2, 746.69 785.2 L 248.59 785.2 Q 242.59 785.2, 242.59 791.2 L 242.59 827.85" class="m-path" marker-end="url(#mbe5d85__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="mbe5d85__edge__Worker__Postgres__0" data-role="connector">
+      <path d="M 880.92 151.8 L 880.92 245.25 Q 880.92 251.25, 886.92 251.25 L 1041 251.25 Q 1047 251.25, 1047 257.25 L 1047 858.1 Q 1047 864.1, 1041 864.1 L 331.26 864.1" class="m-path" marker-end="url(#mbe5d85__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="mbe5d85__edge__Worker__EmailSMS__0" data-role="connector">
+      <path d="M 821.85 151.8 L 821.85 261.25 Q 821.85 267.25, 827.85 267.25 L 991 267.25 Q 997 267.25, 997 273.25 L 997 530.5 Q 997 536.5, 991 536.5 L 335.91 536.5 Q 329.91 536.5, 329.91 542.5 L 329.91 720.95" class="m-path" marker-end="url(#mbe5d85__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="mbe5d85__edge__APIGateway__EmailSMS__0" data-role="connector">
+      <path d="M 688.73 527.4 L 688.73 557.4 Q 688.73 563.4, 682.73 563.4 L 215.96 563.4 Q 209.96 563.4, 209.96 569.4 L 209.96 694.05" class="m-path" marker-end="url(#mbe5d85__mk-arrow)"/>
+    </g>
+    <g class="m-node m-node--rect" id="mbe5d85__node__WebApp" data-role="vertex">
+      <rect x="70" y="98" width="210.08" height="53.8" class="m-shape"/>
+      <text x="175.04" y="124.9" class="m-label t-label" text-anchor="middle"><tspan x="175.04" dy="-8.45px">Landlord Dashboard</tspan><tspan x="175.04" dy="16.9px">(React 19 + TS + Tailwind v4)</tspan></text>
+    </g>
+    <g class="m-node m-node--rect" id="mbe5d85__node__MagicPortal" data-role="vertex">
+      <rect x="320.08" y="98" width="205.3" height="53.8" class="m-shape"/>
+      <text x="422.73" y="124.9" class="m-label t-label" text-anchor="middle"><tspan x="422.73" dy="-8.45px">Tenant Magic-Link Portal</tspan><tspan x="422.73" dy="16.9px">(Public Token-Scoped View)</tspan></text>
+    </g>
+    <g class="m-node m-node--rect" id="mbe5d85__node__Worker" data-role="vertex">
+      <rect x="750.77" y="98" width="201.24" height="53.8" class="m-shape"/>
+      <text x="851.38" y="124.9" class="m-label t-label" text-anchor="middle"><tspan x="851.38" dy="-8.45px">Background Scheduler</tspan><tspan x="851.38" dy="16.9px">(APScheduler / Cron Tasks)</tspan></text>
+    </g>
+    <g class="m-node m-node--rect" id="mbe5d85__node__CDN" data-role="vertex">
+      <rect x="90" y="339.8" width="185.82" height="53.8" class="m-shape"/>
+      <text x="182.91" y="366.7" class="m-label t-label" text-anchor="middle"><tspan x="182.91" dy="-8.45px">Vercel Edge Network</tspan><tspan x="182.91" dy="16.9px">(Static Assets &amp; Routing)</tspan></text>
+    </g>
+    <g class="m-node m-node--rect" id="mbe5d85__node__Bucket" data-role="vertex">
+      <rect x="315.82" y="339.8" width="186.68" height="53.8" class="m-shape"/>
+      <text x="409.16" y="366.7" class="m-label t-label" text-anchor="middle"><tspan x="409.16" dy="-8.45px">Cloud Object Storage</tspan><tspan x="409.16" dy="16.9px">(Cloudflare R2 / AWS S3)</tspan></text>
+    </g>
+    <g class="m-node m-node--rect" id="mbe5d85__node__APIGateway" data-role="vertex">
+      <rect x="625.38" y="473.6" width="178.04" height="53.8" class="m-shape"/>
+      <text x="714.4" y="500.5" class="m-label t-label" text-anchor="middle"><tspan x="714.4" dy="-8.45px">FastAPI Application</tspan><tspan x="714.4" dy="16.9px">(Uvicorn ASGI Workers)</tspan></text>
+    </g>
+    <g class="m-node m-node--rect" id="mbe5d85__node__AuthGuard" data-role="vertex">
+      <rect x="625.38" y="695.4" width="254.61" height="53.8" class="m-shape"/>
+      <text x="752.69" y="722.3" class="m-label t-label" text-anchor="middle"><tspan x="752.69" dy="-8.45px">Auth &amp; RBAC Layer</tspan><tspan x="752.69" dy="16.9px">(JWT Bearer + Magic Token Verifier)</tspan></text>
+    </g>
+    <g class="m-node m-node--rect" id="mbe5d85__node__EmailSMS" data-role="vertex">
+      <rect x="90" y="695.4" width="239.91" height="53.8" class="m-shape"/>
+      <text x="209.96" y="722.3" class="m-label t-label" text-anchor="middle"><tspan x="209.96" dy="-8.45px">Notification Providers</tspan><tspan x="209.96" dy="16.9px">(Resend Email / Twilio WhatsApp)</tspan></text>
+    </g>
+    <g class="m-node m-node--cylinder" id="mbe5d85__node__Postgres" data-role="vertex">
+      <path d="M 155.26 839.67 L 155.26 888.53 A 87.33 10.47 0 0 0 329.91 888.53 L 329.91 839.67 Z" class="m-shape"/>
+      <ellipse cx="242.59" cy="839.67" rx="87.33" ry="10.47" class="m-shape"/>
+      <text x="242.59" y="874.57" class="m-label t-label" text-anchor="middle"><tspan x="242.59" dy="-8.45px">PostgreSQL 16</tspan><tspan x="242.59" dy="16.9px">(Primary Relational DB)</tspan></text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="286.08" y="257.8" width="163.72" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="367.94" y="268.95" class="m-label t-edge" text-anchor="middle">Pre-signed Upload/Download</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="394.09" y="227.5" width="141.71" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="464.95" y="238.65" class="m-label t-edge" text-anchor="middle">Pre-signed Photo Upload</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="141.46" y="618.25" width="136.99" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="209.96" y="629.4" class="m-label t-edge" text-anchor="middle">Async BackgroundTasks</text>
+    </g>
+  </g>
+</svg>

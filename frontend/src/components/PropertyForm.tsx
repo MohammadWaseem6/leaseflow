@@ -11,7 +11,7 @@ const PropertyForm = ({
   const [name, setName] = useState<string>(initialData?.name ?? '')
   const [address, setAddress] = useState<string>(initialData?.address ?? '')
   const [type, setType] = useState<PropertyType>(
-    initialData?.type ?? 'apartment'
+    initialData?.type ??  'apartment'
   )
   const [rent, setRent] = useState<string>(
     initialData ? String(initialData.rent) : ''
