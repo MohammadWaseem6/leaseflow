@@ -17,5 +17,5 @@ class PropertyCreate(PropertyBase):
 
 
 class PropertyResponse(PropertyBase):
-    id: UUID        # ← was str
-    owner_id: str
+    id: UUID
+    owner_id: UUID

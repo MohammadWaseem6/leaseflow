@@ -1,13 +1,15 @@
 import uuid
 
-from fastapi import Depends, FastAPI, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
+from fastapi import Depends, FastAPI, HTTPException #type:ignore
+from fastapi.middleware.cors import CORSMiddleware #type:ignore
+from pydantic import BaseModel #type:ignore
+from sqlalchemy import select #type:ignore
+from sqlalchemy.ext.asyncio import AsyncSession #type:ignore
 
 from app.database import get_db
-from app.models import Property, Tenant
+from app.dependencies import get_current_user
+from app.models import Property, Tenant, User
+from app.routers.auth import router as auth_router
 from app.schemas.property import PropertyCreate, PropertyResponse
 from app.schemas.tenant import TenantCreate, TenantResponse
 
@@ -21,26 +23,35 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(auth_router)
+
 
 class RentPaidUpdate(BaseModel):
     rent_paid: bool
 
 
-# PROPERTIES
+# ── PROPERTIES ────────────────────────────────────────
 
 @app.get("/properties", response_model=list[PropertyResponse])
-async def get_properties(db: AsyncSession = Depends(get_db)):
-    result = await db.execute(select(Property))
+async def get_properties(
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    result = await db.execute(
+        select(Property).where(Property.owner_id == current_user.id)
+    )
     return result.scalars().all()
 
 
 @app.post("/properties", response_model=PropertyResponse)
 async def create_property(
-    property: PropertyCreate, db: AsyncSession = Depends(get_db)
+    property: PropertyCreate,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
     new_property = Property(
         id=uuid.uuid4(),
-        owner_id="u1",
+        owner_id=current_user.id,
         **property.model_dump(),
     )
     db.add(new_property)
@@ -54,9 +65,13 @@ async def update_property(
     property_id: str,
     property: PropertyCreate,
     db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
     result = await db.execute(
-        select(Property).where(Property.id == uuid.UUID(property_id))
+        select(Property).where(
+            Property.id == uuid.UUID(property_id),
+            Property.owner_id == current_user.id,
+        )
     )
     existing = result.scalar_one_or_none()
     if not existing:
@@ -72,31 +87,54 @@ async def update_property(
 
 @app.delete("/properties/{property_id}", status_code=204)
 async def delete_property(
-    property_id: str, db: AsyncSession = Depends(get_db)
+    property_id: str,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
     result = await db.execute(
-        select(Property).where(Property.id == uuid.UUID(property_id))
+        select(Property).where(
+            Property.id == uuid.UUID(property_id),
+            Property.owner_id == current_user.id,
+        )
     )
     existing = result.scalar_one_or_none()
     if not existing:
         raise HTTPException(status_code=404, detail="Property not found")
-
     await db.delete(existing)
     return None
 
 
-# TENANTS
+# ── TENANTS ───────────────────────────────────────────
 
 @app.get("/tenants", response_model=list[TenantResponse])
-async def get_tenants(db: AsyncSession = Depends(get_db)):
-    result = await db.execute(select(Tenant))
+async def get_tenants(
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    result = await db.execute(
+        select(Tenant)
+        .join(Property, Tenant.property_id == Property.id)
+        .where(Property.owner_id == current_user.id)
+    )
     return result.scalars().all()
 
 
 @app.post("/tenants", response_model=TenantResponse)
 async def create_tenant(
-    tenant: TenantCreate, db: AsyncSession = Depends(get_db)
+    tenant: TenantCreate,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
+    # verify the property belongs to this user
+    prop_result = await db.execute(
+        select(Property).where(
+            Property.id == tenant.property_id,
+            Property.owner_id == current_user.id,
+        )
+    )
+    if not prop_result.scalar_one_or_none():
+        raise HTTPException(status_code=404, detail="Property not found")
+
     new_tenant = Tenant(id=uuid.uuid4(), **tenant.model_dump())
     db.add(new_tenant)
     await db.flush()
@@ -109,9 +147,15 @@ async def update_tenant(
     tenant_id: str,
     tenant: TenantCreate,
     db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
     result = await db.execute(
-        select(Tenant).where(Tenant.id == uuid.UUID(tenant_id))
+        select(Tenant)
+        .join(Property, Tenant.property_id == Property.id)
+        .where(
+            Tenant.id == uuid.UUID(tenant_id),
+            Property.owner_id == current_user.id,
+        )
     )
     existing = result.scalar_one_or_none()
     if not existing:
@@ -127,15 +171,21 @@ async def update_tenant(
 
 @app.delete("/tenants/{tenant_id}", status_code=204)
 async def delete_tenant(
-    tenant_id: str, db: AsyncSession = Depends(get_db)
+    tenant_id: str,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
     result = await db.execute(
-        select(Tenant).where(Tenant.id == uuid.UUID(tenant_id))
+        select(Tenant)
+        .join(Property, Tenant.property_id == Property.id)
+        .where(
+            Tenant.id == uuid.UUID(tenant_id),
+            Property.owner_id == current_user.id,
+        )
     )
     existing = result.scalar_one_or_none()
     if not existing:
         raise HTTPException(status_code=404, detail="Tenant not found")
-
     await db.delete(existing)
     return None
 
@@ -145,9 +195,15 @@ async def toggle_rent_paid(
     tenant_id: str,
     payload: RentPaidUpdate,
     db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
     result = await db.execute(
-        select(Tenant).where(Tenant.id == uuid.UUID(tenant_id))
+        select(Tenant)
+        .join(Property, Tenant.property_id == Property.id)
+        .where(
+            Tenant.id == uuid.UUID(tenant_id),
+            Property.owner_id == current_user.id,
+        )
     )
     existing = result.scalar_one_or_none()
     if not existing:
@@ -164,9 +220,16 @@ async def toggle_rent_paid(
     response_model=list[TenantResponse],
 )
 async def get_tenants_by_property(
-    property_id: str, db: AsyncSession = Depends(get_db)
+    property_id: str,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
     result = await db.execute(
-        select(Tenant).where(Tenant.property_id == uuid.UUID(property_id))
+        select(Tenant)
+        .join(Property, Tenant.property_id == Property.id)
+        .where(
+            Tenant.property_id == uuid.UUID(property_id),
+            Property.owner_id == current_user.id,
+        )
     )
     return result.scalars().all()

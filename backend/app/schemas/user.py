@@ -1,20 +1,26 @@
-from pydantic import BaseModel,EmailStr
+from pydantic import BaseModel, ConfigDict, EmailStr
 from uuid import UUID
 
+
 class UserCreate(BaseModel):
-    email:EmailStr
-    name:str
-    password:str
-    
+    email: EmailStr
+    name: str
+    password: str
+
+
 class UserResponse(BaseModel):
-    id:UUID
-    email:EmailStr   
-    password:str
-    
+    id: UUID
+    email: EmailStr
+    name: str
+
+    model_config = ConfigDict(from_attributes=True)
+
+
 class LoginRequest(BaseModel):
-    email:EmailStr
-    password:str
-    
+    email: EmailStr
+    password: str
+
+
 class TokenResponse(BaseModel):
-    access_token:str
-    token_type:str='bearer'         
+    access_token: str
+    token_type: str = "bearer"
