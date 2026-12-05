@@ -5,7 +5,6 @@ import PropertyDialog from './components/PropertyDialog'
 import TenantForm from './components/tenants/TenantForm'
 import TenantList from './components/tenants/TenantList'
 import LoginPage from './components/LoginPage'
-
 const App = () => {
   if (!localStorage.getItem('token')) {
     return <LoginPage />
