@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Property, PropertyType } from '../types'
+import type { Property, PropertyType } from '../../types'
 
 const PropertyForm = ({
   initialData,

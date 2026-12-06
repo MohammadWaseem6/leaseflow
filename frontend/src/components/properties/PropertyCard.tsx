@@ -1,4 +1,4 @@
-import type { Property } from '../types'
+import type { Property } from '../../types'
 import { Button } from '@/components/ui/button'
 import PropertyDialog from './PropertyDialog'
 

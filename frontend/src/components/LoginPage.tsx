@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { setToken } from '@/api/client';
 
-const LoginPage = () => {
+const LoginPage = ({ onSwitch }: { onSwitch: () => void }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -12,7 +12,6 @@ const LoginPage = () => {
 
   const handleSubmit = async () => {
     if (!email.trim() || !password.trim()) return;
-
     setLoading(true);
     setError(null);
 
@@ -30,13 +29,11 @@ const LoginPage = () => {
         }
       );
 
-      if (!res.ok) {
-        throw new Error('Invalid email or password');
-      }
+      if (!res.ok) throw new Error('Invalid email or password');
 
       const data = await res.json();
       setToken(data.access_token);
-      window.location.reload();   // simplest: reload with token in place
+      window.location.reload();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Login failed');
     } finally {
@@ -67,19 +64,25 @@ const LoginPage = () => {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="••••••••"
           />
         </div>
 
         {error && <p className="text-red-600 text-sm">{error}</p>}
 
-        <Button
-          className="w-full"
-          onClick={handleSubmit}
-          disabled={loading}
-        >
+        <Button className="w-full" onClick={handleSubmit} disabled={loading}>
           {loading ? 'Logging in...' : 'Login'}
         </Button>
+
+        <p className="text-center text-sm text-gray-600">
+          No account?{' '}
+          <button
+            type="button"
+            onClick={onSwitch}
+            className="text-blue-600 hover:underline"
+          >
+            Sign up
+          </button>
+        </p>
       </div>
     </div>
   );

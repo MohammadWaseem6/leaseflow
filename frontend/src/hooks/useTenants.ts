@@ -10,8 +10,7 @@ const useTenants = () => {
     const load = async () => {
         try {
             const data = await getTenants();
-            console.log('raw fetched data:', data);  
-            setTenants(data);
+            setTenants(data ?? []);                      
             setError(null);
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Failed');

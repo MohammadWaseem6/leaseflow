@@ -12,8 +12,8 @@ const useProperties = () => {
         setLoading(true)
         setError(null)
         try {
-            const data = await getProperties()
-            setProperties(data)
+            const data = await getProperties();
+            setProperties(data ?? []);  
         } catch (err) {
             setError(err instanceof Error ? err.message : "Failed")
         } finally {

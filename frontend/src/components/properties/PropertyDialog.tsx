@@ -8,7 +8,7 @@ import {
   DialogTrigger
 } from '@/components/ui/dialog'
 import PropertyForm from './PropertyForm'
-import type { Property } from '../types'
+import type { Property } from '../../types'
 const PropertyDialog = ({
   property,
   onSave
