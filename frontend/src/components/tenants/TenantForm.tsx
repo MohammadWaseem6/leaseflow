@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import DatePicker from '@/components/ui/date-picker';
 import type { Tenant } from '@/types';
 
 const TenantForm = ({
@@ -25,7 +26,11 @@ const TenantForm = ({
       return;
     }
     if (!leaseStart || !leaseEnd) {
-      setError('Lease start and end dates are required');
+      setError('Both lease dates are required');
+      return;
+    }
+    if (new Date(leaseEnd) <= new Date(leaseStart)) {
+      setError('Lease end must be after lease start');
       return;
     }
 
@@ -58,26 +63,24 @@ const TenantForm = ({
     <div className="bg-white border rounded-lg p-6 space-y-5 mb-6">
       <div>
         <h3 className="text-lg font-semibold">Add tenant</h3>
-        <p className="text-sm text-gray-600">
-          Add a tenant to this property
-        </p>
+        <p className="text-sm text-gray-600">Attach a tenant to this property</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label htmlFor="tenant-name">Tenant name</Label>
+          <Label htmlFor="name">Tenant name</Label>
           <Input
-            id="tenant-name"
+            id="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Ahmed Ali"
+            placeholder="Ahmed Ali"
           />
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="tenant-phone">Phone</Label>
+          <Label htmlFor="phone">Phone</Label>
           <Input
-            id="tenant-phone"
+            id="phone"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="0501234567"
@@ -87,22 +90,20 @@ const TenantForm = ({
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label htmlFor="lease-start">Lease start</Label>
-          <Input
-            id="lease-start"
-            type="date"
+          <Label>Lease start</Label>
+          <DatePicker
             value={leaseStart}
-            onChange={(e) => setLeaseStart(e.target.value)}
+            onChange={setLeaseStart}
+            placeholder="Pick start date"
           />
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="lease-end">Lease end</Label>
-          <Input
-            id="lease-end"
-            type="date"
+          <Label>Lease end</Label>
+          <DatePicker
             value={leaseEnd}
-            onChange={(e) => setLeaseEnd(e.target.value)}
+            onChange={setLeaseEnd}
+            placeholder="Pick end date"
           />
         </div>
       </div>
@@ -115,8 +116,8 @@ const TenantForm = ({
           onChange={(e) => setRentPaid(e.target.checked)}
           className="h-4 w-4 rounded border-gray-300"
         />
-        <Label htmlFor="rent-paid" className="cursor-pointer">
-          Rent paid
+        <Label htmlFor="rent-paid" className="cursor-pointer font-normal">
+          Rent paid this month
         </Label>
       </div>
 

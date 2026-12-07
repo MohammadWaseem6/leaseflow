@@ -2,6 +2,13 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import type { Property, PropertyType } from '@/types';
 
 const PropertyForm = ({
@@ -11,14 +18,12 @@ const PropertyForm = ({
   initialData?: Property;
   onSubmit: (data: Omit<Property, 'id' | 'owner_id'>) => Promise<void>;
 }) => {
-  const [name, setName] = useState<string>(initialData?.name ?? '');
-  const [address, setAddress] = useState<string>(initialData?.address ?? '');
+  const [name, setName] = useState(initialData?.name ?? '');
+  const [address, setAddress] = useState(initialData?.address ?? '');
   const [type, setType] = useState<PropertyType>(initialData?.type ?? 'apartment');
-  const [rent, setRent] = useState<string>(
-    initialData ? String(initialData.rent) : ''
-  );
-  const [imageUrl, setImageUrl] = useState<string>(initialData?.image_url ?? '');
-  const [notes, setNotes] = useState<string>(initialData?.notes ?? '');
+  const [rent, setRent] = useState(initialData ? String(initialData.rent) : '');
+  const [imageUrl, setImageUrl] = useState(initialData?.image_url ?? '');
+  const [notes, setNotes] = useState(initialData?.notes ?? '');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -27,6 +32,11 @@ const PropertyForm = ({
       setError('Name and address are required');
       return;
     }
+    if (!rent || Number(rent) <= 0) {
+      setError('Rent must be greater than 0');
+      return;
+    }
+
     setSaving(true);
     setError(null);
 
@@ -63,7 +73,7 @@ const PropertyForm = ({
           id="name"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="e.g. Sunset Apartments"
+          placeholder="Sunset Apartments"
         />
       </div>
 
@@ -79,17 +89,20 @@ const PropertyForm = ({
 
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label htmlFor="type">Type</Label>
-          <select
-            id="type"
+          <Label>Type</Label>
+          <Select
             value={type}
-            onChange={(e) => setType(e.target.value as PropertyType)}
-            className="w-full h-9 rounded-md border border-input bg-transparent px-3 text-sm"
+            onValueChange={(v) => setType(v as PropertyType)}
           >
-            <option value="apartment">Apartment</option>
-            <option value="house">House</option>
-            <option value="shop">Shop</option>
-          </select>
+            <SelectTrigger>
+              <SelectValue placeholder="Select type" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="apartment">Apartment</SelectItem>
+              <SelectItem value="house">House</SelectItem>
+              <SelectItem value="shop">Shop</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
 
         <div className="space-y-2">
