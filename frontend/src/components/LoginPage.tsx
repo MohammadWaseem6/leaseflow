@@ -1,25 +1,26 @@
-import { useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { setToken } from '@/api/client';
-import { Link } from 'lucide-react';
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { setToken } from '@/api/client'
 
-const LoginPage = ({ onSwitch }: { onSwitch: () => void }) => {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+const LoginPage = () => {
+  const navigate = useNavigate()
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState<string | null>(null)
+  const [loading, setLoading] = useState(false)
 
   const handleSubmit = async () => {
-    if (!email.trim() || !password.trim()) return;
-    setLoading(true);
-    setError(null);
+    if (!email.trim() || !password.trim()) return
+    setLoading(true)
+    setError(null)
 
     try {
-      const body = new URLSearchParams();
-      body.append('username', email);
-      body.append('password', password);
+      const body = new URLSearchParams()
+      body.append('username', email)
+      body.append('password', password)
 
       const res = await fetch(
         `${import.meta.env.VITE_API_URL ?? 'http://localhost:8000'}/auth/login`,
@@ -28,19 +29,19 @@ const LoginPage = ({ onSwitch }: { onSwitch: () => void }) => {
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body,
         }
-      );
+      )
 
-      if (!res.ok) throw new Error('Invalid email or password');
+      if (!res.ok) throw new Error('Invalid email or password')
 
-      const data = await res.json();
-      setToken(data.access_token);
-      window.location.reload();
+      const data = await res.json()
+      setToken(data.access_token)
+      navigate('/dashboard')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Login failed');
+      setError(err instanceof Error ? err.message : 'Login failed')
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  };
+  }
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4">
@@ -74,15 +75,15 @@ const LoginPage = ({ onSwitch }: { onSwitch: () => void }) => {
           {loading ? 'Logging in...' : 'Login'}
         </Button>
 
-<p className="text-center text-sm text-gray-600">
-  No account?{' '}
-  <Link to="/register" className="text-blue-600 hover:underline">
-    Sign up
-  </Link>
-</p>
+        <p className="text-center text-sm text-gray-600">
+          No account?{' '}
+          <Link to="/register" className="text-blue-600 hover:underline">
+            Sign up
+          </Link>
+        </p>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default LoginPage;
+export default LoginPage
