@@ -2,26 +2,19 @@ import useProperties from '../hooks/useProperties';
 import useTenants from '../hooks/useTenants';
 import PropertyList from '../components/properties/PropertyList';
 import PropertyDialog from '../components/properties/PropertyDialog';
-import TenantForm from '../components/tenants/TenantForm';
-import TenantList from '../components/tenants/TenantList';
 
 const DashboardPage = () => {
   const { properties, loading, error, add, remove, edit } = useProperties();
-  const {
-    tenants,
-    loading: tenantsLoading,
-    error: tenantsError,
-    add: addTenant,
-  } = useTenants();
+  const { tenants } = useTenants();
 
-  const firstPropertyId = properties[0]?.id;
+  const paidCount = tenants.filter((t) => t.rent_paid).length;
 
   return (
-    <div>
+    <div className="max-w-7xl mx-auto p-6">
       <div className="mb-6 flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-bold">Dashboard</h1>
-          <p className="text-gray-600">Manage your properties and tenants</p>
+          <p className="text-gray-600">Manage your properties</p>
         </div>
         <PropertyDialog onSave={add} />
       </div>
@@ -37,13 +30,11 @@ const DashboardPage = () => {
         </div>
         <div className="bg-white p-6 rounded-lg border">
           <p className="text-sm text-gray-600">Paid This Month</p>
-          <p className="text-3xl font-bold">
-            {tenants.filter((t) => t.rent_paid).length}
-          </p>
+          <p className="text-3xl font-bold">{paidCount}</p>
         </div>
       </div>
 
-      <div className="mb-8">
+      <div>
         <h2 className="text-xl font-bold mb-4">Properties</h2>
         <PropertyList
           properties={properties}
@@ -52,18 +43,6 @@ const DashboardPage = () => {
           remove={remove}
           edit={edit}
         />
-      </div>
-
-      <div>
-        <h2 className="text-xl font-bold mb-4">All Tenants</h2>
-        {firstPropertyId ? (
-          <TenantForm propertyId={firstPropertyId} onAdd={addTenant} />
-        ) : (
-          <p className="text-gray-500">Add a property first to add tenants.</p>
-        )}
-        {tenantsLoading && <p>Loading tenants...</p>}
-        {tenantsError && <p className="text-red-600">Error: {tenantsError}</p>}
-        <TenantList tenants={tenants} />
       </div>
     </div>
   );
