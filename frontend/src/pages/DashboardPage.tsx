@@ -51,7 +51,7 @@ import useProperties from '@/hooks/useProperties'
 import useTenants from '@/hooks/useTenants'
 import type { Property, Tenant } from '@/types'
 
-/* ───────────── config ───────────── */
+//  config
 const ACCENT = '#c6f432'
 type View =
   | 'overview'
@@ -203,7 +203,7 @@ const RemindButton = ({ t, template }: { t: Tenant; template: string }) => {
   )
 }
 
-/* ───────────── sidebar (collapsible, grouped, stretch pill) ───────────── */
+// sidebar (collapsible, grouped, stretch pill)
 function Sidebar ({
   view,
   onChange,
@@ -842,12 +842,10 @@ function ReportsView ({
   rentRoll: number
   occupancy: number
 }) {
-  const bar = properties
-    .slice(0, 8)
-    .map(p => ({
-      name: p.name.length > 12 ? p.name.slice(0, 11) + '…' : p.name,
-      rent: p.rent
-    }))
+  const bar = properties.slice(0, 8).map(p => ({
+    name: p.name.length > 12 ? p.name.slice(0, 11) + '…' : p.name,
+    rent: p.rent
+  }))
   const types = ['apartment', 'house', 'shop'].map(k => ({
     name: k,
     value: properties.filter(p => p.type === k).length

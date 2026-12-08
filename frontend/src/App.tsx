@@ -1,7 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import AppRoutes from './routes/AppRoutes'
 
-// Pages that bring their own navigation (landing navbar, dashboard sidebar)
+
 const OWN_NAV = ['/', '/dashboard']
 
 const App = () => {
