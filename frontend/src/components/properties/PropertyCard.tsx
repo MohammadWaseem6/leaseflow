@@ -1,7 +1,19 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import PropertyDialog from './PropertyDialog';
-import type { Property } from '../../types';
+import type { Property, PropertyStatus } from '../../types';
+
+const statusStyles: Record<PropertyStatus, string> = {
+  vacant: 'bg-green-100 text-green-800',
+  occupied: 'bg-blue-100 text-blue-800',
+  under_maintenance: 'bg-amber-100 text-amber-800',
+};
+
+const statusLabels: Record<PropertyStatus, string> = {
+  vacant: 'Vacant',
+  occupied: 'Occupied',
+  under_maintenance: 'Under maintenance',
+};
 
 const PropertyCard = ({
   property,
@@ -14,12 +26,20 @@ const PropertyCard = ({
 }) => {
   return (
     <div className="p-4 border rounded-lg mb-4">
-      <Link
-        to={`/properties/${property.id}`}
-        className="text-xl font-semibold hover:text-blue-600 hover:underline"
-      >
-        {property.name}
-      </Link>
+      <div className="flex items-center gap-3 mb-1">
+        <Link
+          to={`/properties/${property.id}`}
+          className="text-xl font-semibold hover:text-blue-600 hover:underline"
+        >
+          {property.name}
+        </Link>
+        <span
+          className={`inline-block rounded-full px-2 py-0.5 text-xs font-medium ${statusStyles[property.status]}`}
+        >
+          {statusLabels[property.status]}
+        </span>
+      </div>
+
       <p className="text-gray-600">{property.address}</p>
       <p className="text-sm text-gray-500 capitalize">{property.type}</p>
       <p className="font-medium">${property.rent}/month</p>

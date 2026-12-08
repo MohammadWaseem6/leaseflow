@@ -1,5 +1,4 @@
 import uuid
-
 from fastapi import Depends, FastAPI, HTTPException #type:ignore
 from fastapi.middleware.cors import CORSMiddleware #type:ignore
 from pydantic import BaseModel #type:ignore
@@ -30,7 +29,7 @@ class RentPaidUpdate(BaseModel):
     rent_paid: bool
 
 
-# ── PROPERTIES ────────────────────────────────────────
+# PROPERTIES 
 
 @app.get("/properties", response_model=list[PropertyResponse])
 async def get_properties(
@@ -104,7 +103,7 @@ async def delete_property(
     return None
 
 
-# ── TENANTS ───────────────────────────────────────────
+# TENANTS
 
 @app.get("/tenants", response_model=list[TenantResponse])
 async def get_tenants(

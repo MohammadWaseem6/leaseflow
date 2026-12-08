@@ -31,6 +31,7 @@ class Property(Base):
     address = Column(String, nullable=False)
     type = Column(String, nullable=False)
     rent = Column(Numeric(10, 2), nullable=False)
+    status=Column(String,nullable=False,default="Vaccant")
     image_url = Column(String, nullable=True)
     notes = Column(String, nullable=True)
 

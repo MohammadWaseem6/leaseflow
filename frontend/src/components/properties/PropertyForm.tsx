@@ -1,59 +1,66 @@
-import { useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import type { Property, PropertyType } from '@/types';
+import { useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import type { Property, PropertyType, PropertyStatus } from '@/types'
 
 const PropertyForm = ({
   initialData,
   onSubmit,
 }: {
-  initialData?: Property;
-  onSubmit: (data: Omit<Property, 'id' | 'owner_id'>) => Promise<void>;
+  initialData?: Property
+  onSubmit: (data: Omit<Property, 'id' | 'owner_id'>) => Promise<void>
 }) => {
-  const [name, setName] = useState<string>(initialData?.name ?? '');
-  const [address, setAddress] = useState<string>(initialData?.address ?? '');
-  const [type, setType] = useState<PropertyType>(initialData?.type ?? 'apartment');
+  const [name, setName] = useState<string>(initialData?.name ?? '')
+  const [address, setAddress] = useState<string>(initialData?.address ?? '')
+  const [type, setType] = useState<PropertyType>(
+    initialData?.type ?? 'apartment'
+  )
+  const [status, setStatus] = useState<PropertyStatus>(
+    initialData?.status ?? 'vacant'
+  )
   const [rent, setRent] = useState<string>(
     initialData ? String(initialData.rent) : ''
-  );
-  const [imageUrl, setImageUrl] = useState<string>(initialData?.image_url ?? '');
-  const [notes, setNotes] = useState<string>(initialData?.notes ?? '');
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  )
+  const [imageUrl, setImageUrl] = useState<string>(initialData?.image_url ?? '')
+  const [notes, setNotes] = useState<string>(initialData?.notes ?? '')
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   const handleSubmit = async () => {
     if (name.trim() === '' || address.trim() === '') {
-      setError('Name and address are required');
-      return;
+      setError('Name and address are required')
+      return
     }
-    setSaving(true);
-    setError(null);
+    setSaving(true)
+    setError(null)
 
     try {
       await onSubmit({
         name,
         address,
         type,
+        status,
         rent: Number(rent),
         image_url: imageUrl || null,
         notes: notes || null,
-      });
+      })
 
       if (!initialData) {
-        setName('');
-        setAddress('');
-        setType('apartment');
-        setRent('');
-        setImageUrl('');
-        setNotes('');
+        setName('')
+        setAddress('')
+        setType('apartment')
+        setStatus('vacant')
+        setRent('')
+        setImageUrl('')
+        setNotes('')
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to save');
+      setError(err instanceof Error ? err.message : 'Failed to save')
     } finally {
-      setSaving(false);
+      setSaving(false)
     }
-  };
+  }
 
   return (
     <div className="space-y-5">
@@ -93,15 +100,29 @@ const PropertyForm = ({
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="rent">Monthly rent</Label>
-          <Input
-            id="rent"
-            type="number"
-            value={rent}
-            onChange={(e) => setRent(e.target.value)}
-            placeholder="1200"
-          />
+          <Label htmlFor="status">Status</Label>
+          <select
+            id="status"
+            value={status}
+            onChange={(e) => setStatus(e.target.value as PropertyStatus)}
+            className="w-full h-9 rounded-md border border-input bg-transparent px-3 text-sm"
+          >
+            <option value="vacant">Vacant</option>
+            <option value="occupied">Occupied</option>
+            <option value="under_maintenance">Under maintenance</option>
+          </select>
         </div>
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="rent">Monthly rent</Label>
+        <Input
+          id="rent"
+          type="number"
+          value={rent}
+          onChange={(e) => setRent(e.target.value)}
+          placeholder="000"
+        />
       </div>
 
       <div className="space-y-2">
@@ -140,7 +161,7 @@ const PropertyForm = ({
         {saving ? 'Saving...' : initialData ? 'Save changes' : 'Add property'}
       </Button>
     </div>
-  );
-};
+  )
+}
 
-export default PropertyForm;
+export default PropertyForm

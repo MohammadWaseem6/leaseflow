@@ -4,6 +4,8 @@ export type User = {
     name: string
 }
 export type PropertyType = 'aparment' | 'house' | 'shop'
+export type PropertyStatus = 'vacant' | 'occupied' | 'under_maintenance';
+
 
 export type Property = {
     id: string,
@@ -11,6 +13,7 @@ export type Property = {
     name: string,
     address: string,
     type: PropertyType,
+    status: PropertyStatus;
     rent: string,
     image_url: string | null;
     notes: string | null
