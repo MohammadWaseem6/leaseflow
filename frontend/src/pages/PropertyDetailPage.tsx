@@ -1,68 +1,74 @@
-import { useParams, Link } from 'react-router-dom'
-import useProperties from '../hooks/useProperties'
-import useTenants from '../hooks/useTenants'
-import TenantForm from '../components/tenants/TenantForm'
-import TenantList from '../components/tenants/TenantList'
+import { useParams, Link } from 'react-router-dom';
+import useProperties from '../hooks/useProperties';
+import useTenants from '../hooks/useTenants';
+import TenantForm from '../components/tenants/TenantForm';
+import TenantList from '../components/tenants/TenantList';
 
 const PropertyDetailPage = () => {
-  const { id } = useParams()
-  const { properties, loading, error } = useProperties()
+  const { id } = useParams();
+  const { properties, loading, error } = useProperties();
   const {
     tenants,
     loading: tenantsLoading,
     error: tenantsError,
-    add: addTenant
-  } = useTenants()
+    add: addTenant,
+    edit: editTenant,
+    remove: removeTenant,
+  } = useTenants();
 
-  const property = properties.find(p => p.id === id)
-  const propertyTenants = tenants.filter(t => t.property_id === id)
+  const property = properties.find((p) => p.id === id);
+  const propertyTenants = tenants.filter((t) => t.property_id === id);
 
-  if (loading) return <p className='p-6'>Loading...</p>
-  if (error) return <p className='p-6 text-red-600'>Error: {error}</p>
+  if (loading) return <p className="p-6">Loading...</p>;
+  if (error) return <p className="p-6 text-red-600">Error: {error}</p>;
 
   if (!property) {
     return (
-      <div className='p-6'>
+      <div className="p-6">
         <p>Property not found.</p>
-        <Link to='/dashboard' className='text-blue-600 hover:underline'>
+        <Link to="/dashboard" className="text-blue-600 hover:underline">
           ← Back to dashboard
         </Link>
       </div>
-    )
+    );
   }
 
+  const scoped = [property];
+
   return (
-    <div className='max-w-7xl mx-auto p-6'>
-      <Link to='/dashboard' className='text-sm text-blue-600 hover:underline'>
+    <div className="max-w-7xl mx-auto p-6">
+      <Link to="/dashboard" className="text-sm text-blue-600 hover:underline">
         ← Back to dashboard
       </Link>
 
-      <div className='mt-4 mb-8'>
-        <h1 className='text-3xl font-bold'>{property.name}</h1>
-        <p className='text-gray-600'>{property.address}</p>
-        <p className='text-sm text-gray-500 capitalize'>{property.type}</p>
-        <p className='font-medium'>${property.rent}/month</p>
+      <div className="mt-4 mb-8">
+        <h1 className="text-3xl font-bold">{property.name}</h1>
+        <p className="text-gray-600">{property.address}</p>
+        <p className="text-sm text-gray-500 capitalize">{property.type}</p>
+        <p className="font-medium">${property.rent}/month</p>
         {property.notes && (
-          <p className='text-sm text-gray-500 mt-2'>{property.notes}</p>
+          <p className="text-sm text-gray-500 mt-2">{property.notes}</p>
         )}
       </div>
 
       <div>
-        <h2 className='text-xl font-bold mb-4'>
+        <h2 className="text-xl font-bold mb-4">
           Tenants ({propertyTenants.length})
         </h2>
 
-        <TenantForm
-          properties={property ? [property] : []}
-          onSubmit={addTenant}
-        />
+        <TenantForm properties={scoped} onSubmit={addTenant} />
 
         {tenantsLoading && <p>Loading tenants...</p>}
-        {tenantsError && <p className='text-red-600'>Error: {tenantsError}</p>}
-        <TenantList tenants={propertyTenants} />
+        {tenantsError && <p className="text-red-600">Error: {tenantsError}</p>}
+        <TenantList
+          tenants={propertyTenants}
+          properties={scoped}
+          onEdit={editTenant}
+          onRemove={removeTenant}
+        />
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default PropertyDetailPage
+export default PropertyDetailPage;

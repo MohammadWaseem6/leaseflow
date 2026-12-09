@@ -389,7 +389,7 @@ function Palette ({
             initial={{ y: -12, scale: 0.97 }}
             animate={{ y: 0, scale: 1 }}
             exit={{ y: -12, scale: 0.97 }}
-            onClick={e => e.stopPropagation()}
+            onClick={(e: React.MouseEvent) => e.stopPropagation()}
             className='w-[min(32rem,92vw)] overflow-hidden rounded-2xl border border-white/10 bg-[#0a1a18] shadow-2xl'
           >
             <div className='flex items-center gap-2 border-b border-white/10 px-4'>
@@ -1254,11 +1254,7 @@ const DashboardPage = () => {
                             />
                             <Tooltip
                               {...tip}
-                              formatter={(v: unknown) =>
-                                metric === 'rent'
-                                  ? [money(Number(v)), 'Rent under lease']
-                                  : [`${v}`, 'Active leases']
-                              }
+                            formatter={(v: unknown) => [money(Number(v)), 'Rent']}
                             />
                             <Area
                               type='monotone'

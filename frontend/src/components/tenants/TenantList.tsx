@@ -104,7 +104,7 @@ const TenantList = ({ tenants, properties, onEdit, onRemove }: Props) => {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setEditing(null)}
             className='fixed inset-0 z-[70] grid place-items-center overflow-y-auto bg-black/65 p-4 backdrop-blur-sm'>
             <motion.div initial={{ opacity: 0, y: 16, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 16, scale: 0.97 }}
-              onClick={e => e.stopPropagation()}
+              onClick={(e: React.MouseEvent) => e.stopPropagation()}
               className='relative my-auto w-full max-w-2xl rounded-3xl border border-white/10 bg-[#07141a] p-6 shadow-2xl'>
               <button onClick={() => setEditing(null)} aria-label='Close'
                 className='absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-lg text-white/50 hover:bg-white/10 hover:text-white'>
