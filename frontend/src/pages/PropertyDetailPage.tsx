@@ -52,7 +52,10 @@ const PropertyDetailPage = () => {
           Tenants ({propertyTenants.length})
         </h2>
 
-        <TenantForm propertyId={id!} onAdd={addTenant} />
+        <TenantForm
+          properties={property ? [property] : []}
+          onSubmit={addTenant}
+        />
 
         {tenantsLoading && <p>Loading tenants...</p>}
         {tenantsError && <p className='text-red-600'>Error: {tenantsError}</p>}
