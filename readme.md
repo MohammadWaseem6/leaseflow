@@ -12,14 +12,14 @@ Property management for small landlords — track properties, tenants, rent, and
 
 ## Screenshots
 
-| Landing page | Dashboard | API docs |
-|---|---|---|
-| _(add screenshot)_ | _(add screenshot)_ | _(add screenshot)_ |
+**Landing page**
+![Landing page](docs/screenshots/Landingpage.png)
 
-Save images to `docs/screenshots/` and reference them here:
-`![Landing](docs/screenshots/landing.png)`
+**Dashboard**
+![Dashboard](docs/screenshots/Dashboard.png)
 
----
+**API documentation**
+![API docs](docs/screenshots/ApiDocs.png)
 
 ## The problem
 
