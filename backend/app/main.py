@@ -5,6 +5,8 @@ from pydantic import BaseModel #type:ignore
 from sqlalchemy import select #type:ignore
 from sqlalchemy.ext.asyncio import AsyncSession #type:ignore
 
+import os
+
 from app.database import get_db
 from app.dependencies import get_current_user
 from app.models import Property, Tenant, User
@@ -13,10 +15,11 @@ from app.schemas.property import PropertyCreate, PropertyResponse
 from app.schemas.tenant import TenantCreate, TenantResponse
 
 app = FastAPI(title="LeaseFlow API")
+CORS_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -30,7 +33,9 @@ class RentPaidUpdate(BaseModel):
 
 
 # PROPERTIES 
-
+@app.get("/health")
+def health():
+    return {"status": "ok"}
 @app.get("/properties", response_model=list[PropertyResponse])
 async def get_properties(
     db: AsyncSession = Depends(get_db),
