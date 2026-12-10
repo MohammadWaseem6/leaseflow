@@ -29,6 +29,7 @@ import {
   CopyIcon,
   FileTextIcon,
   HandCoinsIcon,
+  ListIcon,
   MagnifyingGlassIcon,
   SidebarSimpleIcon,
   SignOutIcon,
@@ -210,7 +211,9 @@ function Sidebar ({
   badges,
   collapsed,
   onToggle,
-  onLogout
+  onLogout,
+  mobileOpen,
+  onCloseMobile
 }: {
   view: View
   onChange: (v: View) => void
@@ -218,6 +221,8 @@ function Sidebar ({
   collapsed: boolean
   onToggle: () => void
   onLogout: () => void
+  mobileOpen: boolean
+  onCloseMobile: () => void
 }) {
   const boxRef = useRef<HTMLDivElement>(null)
   const refs = useRef<Record<string, HTMLButtonElement | null>>({})
@@ -1254,7 +1259,10 @@ const DashboardPage = () => {
                             />
                             <Tooltip
                               {...tip}
-                            formatter={(v: unknown) => [money(Number(v)), 'Rent']}
+                              formatter={(v: unknown) => [
+                                money(Number(v)),
+                                'Rent'
+                              ]}
                             />
                             <Area
                               type='monotone'
