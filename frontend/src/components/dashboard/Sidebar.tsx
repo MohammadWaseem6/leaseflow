@@ -65,12 +65,6 @@ function Sidebar ({
         }`}
       >
         <div className='flex h-16 items-center gap-3 px-4'>
-          {/* <div
-            className='grid h-9 w-9 shrink-0 place-items-center rounded-xl text-sm font-black text-black'
-            style={{ background: ACCENT }}
-          >
-            L
-          </div> */}
           {!isCollapsed && (
             <span className='flex-1 whitespace-nowrap text-[15px] font-bold tracking-tight'>
               LeaseFlow
@@ -106,7 +100,11 @@ function Sidebar ({
           {GROUPS.map(g => (
             <div key={g.title}>
               <div className='flex h-8 items-end px-3 pb-1 text-[10px] font-semibold uppercase tracking-widest text-white/30'>
-                {isCollapsed ? <i className='h-px w-full bg-white/10' /> : g.title}
+                {isCollapsed ? (
+                  <i className='h-px w-full bg-white/10' />
+                ) : (
+                  g.title
+                )}
               </div>
               {g.items.map(({ key, label, icon: Ico }) => {
                 const on = view === key,
