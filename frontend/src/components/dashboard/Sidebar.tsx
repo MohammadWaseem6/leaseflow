@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import { SidebarSimpleIcon, SignOutIcon } from '@phosphor-icons/react'
-import { ACCENT, ALL, GROUPS, type View } from './config'
+import { ALL, GROUPS, type View } from './config'
 
 function Sidebar ({
   view,
