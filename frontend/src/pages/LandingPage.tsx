@@ -181,15 +181,15 @@ const LandingPage = () => {
       >
         <Link
           to='/'
-          className='flex items-center gap-2 font-bold tracking-tight'
+          className='flex items-center gap-2 font-bold tracking-tight uppercase'
         >
           <span
             className='grid h-8 w-8 place-items-center rounded-lg text-sm font-black text-black'
             style={{ background: A }}
           >
-            L
+            LF
           </span>{' '}
-          LeaseFlow
+          
         </Link>
         <div className='hidden gap-7 text-[13px] text-white/60 md:flex'>
           {[
