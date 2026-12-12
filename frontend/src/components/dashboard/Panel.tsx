@@ -10,7 +10,7 @@ const Panel = ({
   className?: string
 }) => (
   <section
-    className={`rounded-2xl border border-white/10 bg-linear-to-b from-white/6 to-white/2 p-5 backdrop-blur ${className}`}
+    className={`rounded-2xl border border-white/10 bg-linear-to-b from-white/6 to-white/2 p-4 sm:p-5 backdrop-blur ${className}`}
   >
     {title && (
       <div className='mb-4 flex items-center justify-between gap-3'>

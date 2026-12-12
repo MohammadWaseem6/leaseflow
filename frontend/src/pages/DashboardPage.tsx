@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { useNavigate } from 'react-router-dom'
-import { BellIcon, MagnifyingGlassIcon } from '@phosphor-icons/react'
+import { BellIcon, ListIcon, MagnifyingGlassIcon } from '@phosphor-icons/react'
 
 import PropertyDialog from '@/components/properties/PropertyDialog'
 import Sidebar from '@/components/dashboard/Sidebar'
@@ -40,6 +40,7 @@ const DashboardPage = () => {
   const [collapsed, setCollapsed] = useState(
     () => typeof window !== 'undefined' && window.innerWidth < 1024
   )
+  const [mobileOpen, setMobileOpen] = useState(false)
   const [palette, setPalette] = useState(false)
   const [payFilter, setPayFilter] = useState<'all' | 'pending' | 'paid'>('all')
   const [template, setTemplate] = useState(DEFAULT_TEMPLATE)
@@ -129,6 +130,8 @@ const DashboardPage = () => {
         collapsed={collapsed}
         onToggle={() => setCollapsed(c => !c)}
         onLogout={handleLogout}
+        mobileOpen={mobileOpen}
+        onCloseMobile={() => setMobileOpen(false)}
       />
       <Palette
         open={palette}
@@ -139,25 +142,35 @@ const DashboardPage = () => {
       <main className='flex min-w-0 flex-1 flex-col gap-6 px-5 pb-10 pt-4 md:px-8'>
         <header className='flex items-center gap-3'>
           <button
+            onClick={() => setMobileOpen(true)}
+            className='grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/5 text-white/60 hover:text-white lg:hidden'
+            aria-label='Open menu'
+          >
+            <ListIcon size={18} />
+          </button>
+
+          <button
             onClick={() => setPalette(true)}
-            className='flex h-10 w-full max-w-sm items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 text-[12px] text-white/40 transition hover:border-white/20'
+            className='hidden h-10 w-full max-w-sm items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 text-[12px] text-white/40 transition hover:border-white/20 sm:flex'
           >
             <MagnifyingGlassIcon size={15} /> Search or jump to…
             <kbd className='ml-auto rounded bg-white/10 px-1.5 py-0.5 text-[10px]'>
               ⌘K
             </kbd>
           </button>
-          <span className='ml-auto flex items-center gap-1.5 rounded-full bg-[#c6f432]/15 px-3 py-1.5 text-[11px] font-medium text-[#c6f432]'>
+
+          <span className='ml-auto hidden items-center gap-1.5 rounded-full bg-[#c6f432]/15 px-3 py-1.5 text-[11px] font-medium text-[#c6f432] sm:flex'>
             <motion.i
               animate={{ opacity: [1, 0.3, 1] }}
               transition={{ repeat: Infinity, duration: 1.6 }}
               className='h-1.5 w-1.5 rounded-full bg-[#c6f432]'
-            />{' '}
+            />
             Live
           </span>
+
           <button
             onClick={() => setView('reminders')}
-            className='relative grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/5 text-white/60 hover:text-white'
+            className='relative ml-auto grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/5 text-white/60 hover:text-white sm:ml-0'
             aria-label='Reminders'
           >
             <BellIcon size={17} />
