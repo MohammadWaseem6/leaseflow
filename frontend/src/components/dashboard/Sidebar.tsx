@@ -3,6 +3,7 @@ import { motion } from 'motion/react'
 import { SidebarSimpleIcon, SignOutIcon } from '@phosphor-icons/react'
 import { ALL, GROUPS, type View } from './config'
 import type { User } from '@/types'
+
 function Sidebar ({
   view,
   onChange,
@@ -151,23 +152,39 @@ function Sidebar ({
           ))}
         </div>
 
+        {/* PROFILE SECTION */}
         <div className='border-t border-white/10 p-3'>
-          <div className='flex items-center gap-3 rounded-xl bg-white/5 p-2'>
-            <span className='grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#c6f432]/20 text-[11px] font-bold text-[#c6f432]'>
-              {user?.name ? user.name.substring(0, 2).toUpperCase() : '??'}
-            </span>
+          <div className='flex items-center gap-2 rounded-xl bg-white/5 p-2'>
+            
+            {/* Clickable Profile Area */}
+            <button
+              onClick={() => {
+                onChange('profile')
+                onCloseMobile()
+              }}
+              className='flex flex-1 items-center gap-3 overflow-hidden text-left transition hover:opacity-80'
+            >
+              <span className='grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-full bg-[#c6f432]/20 text-[11px] font-bold text-[#c6f432]'>
+                {user?.avatar_url ? (
+                  <img src={user.avatar_url} alt='Avatar' className='h-full w-full object-cover' />
+                ) : (
+                  user?.name ? user.name.substring(0, 2).toUpperCase() : '??'
+                )}
+              </span>
+              
+              {!isCollapsed && (
+                <div className='flex-1 overflow-hidden'>
+                  <p className='truncate text-[12px] font-medium'>
+                    {user?.name || 'Loading...'}
+                  </p>
+                  <p className='truncate text-[10px] text-white/40'>
+                    {user?.email || ''}
+                  </p>
+                </div>
+              )}
+            </button>
 
-            {!isCollapsed && (
-              <div className='flex-1 overflow-hidden'>
-                <p className='truncate text-[12px] font-medium'>
-                  {user?.name || 'Loading...'}
-                </p>
-                <p className='truncate text-[10px] text-white/40'>
-                  {user?.email || ''}
-                </p>
-              </div>
-            )}
-
+            {/* Logout Button */}
             <button
               onClick={() => {
                 onLogout()

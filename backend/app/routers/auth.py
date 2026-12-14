@@ -5,7 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.dependencies import get_current_user
 from app.database import get_db
 from app.models import User
-from app.schemas.user import UserCreate, UserResponse, TokenResponse
+from app.schemas.user import UserCreate, UserResponse, TokenResponse,UserUpdate
 from app.security import (
     create_access_token,
     hash_password,
@@ -48,6 +48,7 @@ async def register(
 
 @router.post("/login", response_model=TokenResponse)
 async def login(
+    
     form_data: OAuth2PasswordRequestForm = Depends(),
     db: AsyncSession = Depends(get_db),
 ):
@@ -67,3 +68,16 @@ async def login(
 
     token = create_access_token(str(user.id))
     return {"access_token": token, "token_type": "bearer"}
+@router.put("/me", response_model=UserResponse)
+async def update_me(
+    payload: UserUpdate,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    current_user.name = payload.name
+    current_user.email = payload.email
+    current_user.avatar_url = payload.avatar_url
+    
+    await db.flush()
+    await db.refresh(current_user)
+    return current_user

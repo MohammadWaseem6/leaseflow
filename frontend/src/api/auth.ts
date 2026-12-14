@@ -37,3 +37,8 @@ export const getMe = () => apiFetch<User>('/auth/me')
 export const logout = () => {
     clearToken();
 };
+export const updateMe = (data: { name: string; email: string; avatar_url: string | null }) =>
+  apiFetch<User>('/auth/me', {
+    method: 'PUT',
+    body: JSON.stringify(data),
+  })

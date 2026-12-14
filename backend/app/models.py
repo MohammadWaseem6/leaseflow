@@ -14,6 +14,7 @@ class User(Base):
     email = Column(String, unique=True, nullable=False, index=True)
     name = Column(String, nullable=False)
     hashed_password = Column(String, nullable=False)
+    avatar_url = Column(String, nullable=True) 
 
     properties = relationship(
         "Property", back_populates="owner", cascade="all, delete-orphan"

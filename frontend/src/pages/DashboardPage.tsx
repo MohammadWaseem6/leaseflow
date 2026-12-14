@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { useNavigate } from 'react-router-dom'
-import { BellIcon, ListIcon, MagnifyingGlassIcon } from '@phosphor-icons/react'
+import { BellIcon, ListIcon, MagnifyingGlassIcon, UserCircleIcon } from '@phosphor-icons/react'
 import { getMe } from '@/api/auth'
 import type { User } from '@/types'
 import PropertyDialog from '@/components/properties/PropertyDialog'
@@ -124,7 +124,7 @@ const DashboardPage = () => {
   const h = new Date().getHours()
   const greeting =
     h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'
-  const current = ALL.find(n => n.key === view)!
+  const current = ALL.find(n => n.key === view) || { label: 'My Profile', icon: UserCircleIcon }
 
   return (
     <div className='dark relative flex min-h-screen w-full bg-[#04100e] text-white bg-[radial-gradient(55%_45%_at_15%_0%,rgba(198,244,50,0.15),transparent),radial-gradient(45%_40%_at_100%_100%,rgba(20,130,115,0.28),transparent)]'>

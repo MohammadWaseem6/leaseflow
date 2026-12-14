@@ -23,6 +23,7 @@ export type View =
     | 'calendar'
     | 'maintenance'
     | 'reminders'
+    | 'profile'
 
 export const GROUPS: {
     title: string
