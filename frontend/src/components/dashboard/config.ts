@@ -25,6 +25,8 @@ export type View =
     | 'reminders'
     | 'profile'
 
+    
+
 export const GROUPS: {
     title: string
     items: { key: View; label: string; icon: Icon }[]
