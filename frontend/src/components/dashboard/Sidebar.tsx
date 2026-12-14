@@ -27,7 +27,7 @@ function Sidebar ({
 }) {
   // ignore `collapsed` on mobile — drawer always shows full labels
   const isCollapsed = mobileOpen ? false : collapsed
-  
+
   // Hide the green pill when on the Profile page
   const showPill = GROUPS.some(g => g.items.some(i => i.key === view))
 
@@ -101,7 +101,10 @@ function Sidebar ({
             <motion.div
               initial={false}
               animate={{ top: edges.top, bottom: edges.bottom }}
-              transition={{ top: down ? slow : fast, bottom: down ? fast : slow }}
+              transition={{
+                top: down ? slow : fast,
+                bottom: down ? fast : slow
+              }}
               className='absolute inset-x-3 rounded-xl border border-[#c6f432]/40 bg-[#c6f432]/15 shadow-[0_0_28px_-4px_rgba(198,244,50,0.5)]'
             />
           )}
@@ -160,7 +163,6 @@ function Sidebar ({
         {/* PROFILE SECTION */}
         <div className='border-t border-white/10 p-3'>
           <div className='flex items-center gap-2 rounded-xl bg-white/5 p-2'>
-            
             {/* Clickable Profile Area */}
             <button
               onClick={() => {
@@ -171,12 +173,18 @@ function Sidebar ({
             >
               <span className='grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-full bg-[#c6f432]/20 text-[11px] font-bold text-[#c6f432]'>
                 {user?.avatar_url ? (
-                  <img src={user.avatar_url} alt='Avatar' className='h-full w-full object-cover' />
+                  <img
+                    src={user.avatar_url}
+                    alt='Avatar'
+                    className='h-full w-full object-cover'
+                  />
+                ) : user?.name ? (
+                  user.name.substring(0, 2).toUpperCase()
                 ) : (
-                  user?.name ? user.name.substring(0, 2).toUpperCase() : '??'
+                  '??'
                 )}
               </span>
-              
+
               {!isCollapsed && (
                 <div className='flex-1 overflow-hidden'>
                   <p className='truncate text-[12px] font-medium'>
