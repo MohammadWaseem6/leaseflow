@@ -27,6 +27,9 @@ function Sidebar ({
 }) {
   // ignore `collapsed` on mobile — drawer always shows full labels
   const isCollapsed = mobileOpen ? false : collapsed
+  
+  // Hide the green pill when on the Profile page
+  const showPill = GROUPS.some(g => g.items.some(i => i.key === view))
 
   const boxRef = useRef<HTMLDivElement>(null)
   const refs = useRef<Record<string, HTMLButtonElement | null>>({})
@@ -94,12 +97,14 @@ function Sidebar ({
         )}
 
         <div ref={boxRef} className='relative flex-1 overflow-y-auto px-3 pb-3'>
-          <motion.div
-            initial={false}
-            animate={{ top: edges.top, bottom: edges.bottom }}
-            transition={{ top: down ? slow : fast, bottom: down ? fast : slow }}
-            className='absolute inset-x-3 rounded-xl border border-[#c6f432]/40 bg-[#c6f432]/15 shadow-[0_0_28px_-4px_rgba(198,244,50,0.5)]'
-          />
+          {showPill && (
+            <motion.div
+              initial={false}
+              animate={{ top: edges.top, bottom: edges.bottom }}
+              transition={{ top: down ? slow : fast, bottom: down ? fast : slow }}
+              className='absolute inset-x-3 rounded-xl border border-[#c6f432]/40 bg-[#c6f432]/15 shadow-[0_0_28px_-4px_rgba(198,244,50,0.5)]'
+            />
+          )}
           {GROUPS.map(g => (
             <div key={g.title}>
               <div className='flex h-8 items-end px-3 pb-1 text-[10px] font-semibold uppercase tracking-widest text-white/30'>

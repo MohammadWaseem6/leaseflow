@@ -1,9 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { useNavigate } from 'react-router-dom'
-import { BellIcon, ListIcon, MagnifyingGlassIcon, UserCircleIcon } from '@phosphor-icons/react'
+import {
+  BellIcon,
+  ListIcon,
+  MagnifyingGlassIcon,
+  UserCircleIcon
+} from '@phosphor-icons/react'
+
 import { getMe } from '@/api/auth'
-import type { User } from '@/types'
+import type { User, Tenant } from '@/types'
 import PropertyDialog from '@/components/properties/PropertyDialog'
 import Sidebar from '@/components/dashboard/Sidebar'
 import Palette from '@/components/dashboard/Palette'
@@ -16,18 +22,20 @@ import LeasesView from '@/components/dashboard/views/LeasesView'
 import CalendarView from '@/components/dashboard/views/CalendarView'
 import MaintenanceView from '@/components/dashboard/views/MaintenanceView'
 import RemindersView from '@/components/dashboard/views/RemindersView'
+import ProfileView from '@/components/dashboard/views/ProfileView' // <--- ADDED THIS
 import { ALL, DEFAULT_TEMPLATE, type View } from '@/components/dashboard/config'
 import { daysUntil } from '@/components/dashboard/utils'
 import useProperties from '@/hooks/useProperties'
 import useTenants from '@/hooks/useTenants'
-import type { Tenant } from '@/types'
 
 const DashboardPage = () => {
   const { properties, loading, error, add, remove, edit } = useProperties()
   const [user, setUser] = useState<User | null>(null)
+  
   useEffect(() => {
     getMe().then(setUser).catch(console.error)
   }, [])
+  
   const {
     tenants,
     loading: tenantsLoading,
@@ -36,11 +44,14 @@ const DashboardPage = () => {
     edit: editTenant,
     remove: removeTenant
   } = useTenants()
+  
   const navigate = useNavigate()
+  
   const handleLogout = () => {
     localStorage.removeItem('token')
     navigate('/')
   }
+  
   const [view, setView] = useState<View>('overview')
   const [collapsed, setCollapsed] = useState(
     () => typeof window !== 'undefined' && window.innerWidth < 1024
@@ -288,6 +299,13 @@ const DashboardPage = () => {
                 setTemplate={setTemplate}
               />
             )}
+
+            {/* --- ADDED THIS BLOCK --- */}
+            {view === 'profile' && (
+              <ProfileView user={user} onUpdate={setUser} />
+            )}
+            {/* ------------------------ */}
+
           </motion.div>
         </AnimatePresence>
       </main>
