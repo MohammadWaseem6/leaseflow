@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { useNavigate } from 'react-router-dom'
 import { BellIcon, ListIcon, MagnifyingGlassIcon } from '@phosphor-icons/react'
-
+import { getMe } from '@/api/auth'
+import type { User } from '@/types'
 import PropertyDialog from '@/components/properties/PropertyDialog'
 import Sidebar from '@/components/dashboard/Sidebar'
 import Palette from '@/components/dashboard/Palette'
@@ -23,6 +24,10 @@ import type { Tenant } from '@/types'
 
 const DashboardPage = () => {
   const { properties, loading, error, add, remove, edit } = useProperties()
+  const [user, setUser] = useState<User | null>(null)
+  useEffect(() => {
+    getMe().then(setUser).catch(console.error)
+  }, [])
   const {
     tenants,
     loading: tenantsLoading,
@@ -122,7 +127,7 @@ const DashboardPage = () => {
   const current = ALL.find(n => n.key === view)!
 
   return (
-    <div className='dark relative flex min-h-screen w-full bg-[#04100e] text-white [background-image:radial-gradient(55%_45%_at_15%_0%,rgba(198,244,50,0.15),transparent),radial-gradient(45%_40%_at_100%_100%,rgba(20,130,115,0.28),transparent)]'>
+    <div className='dark relative flex min-h-screen w-full bg-[#04100e] text-white bg-[radial-gradient(55%_45%_at_15%_0%,rgba(198,244,50,0.15),transparent),radial-gradient(45%_40%_at_100%_100%,rgba(20,130,115,0.28),transparent)]'>
       <Sidebar
         view={view}
         onChange={setView}
@@ -132,6 +137,7 @@ const DashboardPage = () => {
         onLogout={handleLogout}
         mobileOpen={mobileOpen}
         onCloseMobile={() => setMobileOpen(false)}
+        user={user}
       />
       <Palette
         open={palette}

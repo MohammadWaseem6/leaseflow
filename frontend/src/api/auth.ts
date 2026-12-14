@@ -33,7 +33,7 @@ export const login = async (email: string, password: string) => {
     setToken(data.access_token);
     return data;
 };
-
+export const getMe = () => apiFetch<User>('/auth/me')
 export const logout = () => {
     clearToken();
 };

@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import { SidebarSimpleIcon, SignOutIcon } from '@phosphor-icons/react'
 import { ALL, GROUPS, type View } from './config'
-
+import type { User } from '@/types'
 function Sidebar ({
   view,
   onChange,
@@ -11,7 +11,8 @@ function Sidebar ({
   onToggle,
   onLogout,
   mobileOpen,
-  onCloseMobile
+  onCloseMobile,
+  user
 }: {
   view: View
   onChange: (v: View) => void
@@ -21,6 +22,7 @@ function Sidebar ({
   onLogout: () => void
   mobileOpen: boolean
   onCloseMobile: () => void
+  user: User | null
 }) {
   // ignore `collapsed` on mobile — drawer always shows full labels
   const isCollapsed = mobileOpen ? false : collapsed
@@ -151,14 +153,21 @@ function Sidebar ({
 
         <div className='border-t border-white/10 p-3'>
           <div className='flex items-center gap-3 rounded-xl bg-white/5 p-2'>
-            <span className='grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 text-[11px] font-semibold'>
-              WS
+            <span className='grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#c6f432]/20 text-[11px] font-bold text-[#c6f432]'>
+              {user?.name ? user.name.substring(0, 2).toUpperCase() : '??'}
             </span>
+
             {!isCollapsed && (
-              <span className='flex-1 whitespace-nowrap text-[12px] font-medium'>
-                My account
-              </span>
+              <div className='flex-1 overflow-hidden'>
+                <p className='truncate text-[12px] font-medium'>
+                  {user?.name || 'Loading...'}
+                </p>
+                <p className='truncate text-[10px] text-white/40'>
+                  {user?.email || ''}
+                </p>
+              </div>
             )}
+
             <button
               onClick={() => {
                 onLogout()
