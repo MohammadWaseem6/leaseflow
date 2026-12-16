@@ -1,8 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import AppRoutes from './routes/AppRoutes'
 
-
-const OWN_NAV = ['/', '/dashboard']
+const OWN_NAV = ['/', '/dashboard', '/login', '/register']
 
 const App = () => {
   const navigate = useNavigate()
@@ -29,16 +28,20 @@ const App = () => {
               {token ? (
                 <>
                   <Link to='/dashboard' className='font-medium text-white/70 hover:text-white'>Dashboard</Link>
-                  <button onClick={handleLogout}
-                    className='rounded-full border border-white/15 px-4 py-1.5 font-medium hover:bg-white/10'>
+                  <button
+                    onClick={handleLogout}
+                    className='rounded-full border border-white/15 px-4 py-1.5 font-medium hover:bg-white/10'
+                  >
                     Logout
                   </button>
                 </>
               ) : (
                 <>
                   <Link to='/login' className='font-medium text-white/70 hover:text-white'>Login</Link>
-                  <Link to='/register'
-                    className='rounded-full bg-[#c6f432] px-4 py-1.5 font-bold text-black hover:brightness-110'>
+                  <Link
+                    to='/register'
+                    className='rounded-full bg-[#c6f432] px-4 py-1.5 font-bold text-black hover:brightness-110'
+                  >
                     Sign up
                   </Link>
                 </>
