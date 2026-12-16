@@ -4,13 +4,14 @@ from fastapi.middleware.cors import CORSMiddleware #type:ignore
 from pydantic import BaseModel #type:ignore
 from sqlalchemy import select #type:ignore
 from sqlalchemy.ext.asyncio import AsyncSession #type:ignore
-
+from app.schemas.tenant import TenantCreate, TenantResponse, TenantUpdate
 import os
 
 from app.database import get_db
 from app.dependencies import get_current_user
 from app.models import Property, Tenant, User
 from app.routers.auth import router as auth_router
+from app.routers.payments import router as payments_router   
 from app.schemas.property import PropertyCreate, PropertyResponse
 from app.schemas.tenant import TenantCreate, TenantResponse
 
@@ -26,6 +27,8 @@ app.add_middleware(
 )
 
 app.include_router(auth_router)
+app.include_router(payments_router)
+
 
 
 class RentPaidUpdate(BaseModel):
@@ -149,7 +152,7 @@ async def create_tenant(
 @app.put("/tenants/{tenant_id}", response_model=TenantResponse)
 async def update_tenant(
     tenant_id: str,
-    tenant: TenantCreate,
+    tenant: TenantUpdate,
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
@@ -165,13 +168,12 @@ async def update_tenant(
     if not existing:
         raise HTTPException(status_code=404, detail="Tenant not found")
 
-    for key, value in tenant.model_dump().items():
+    for key, value in tenant.model_dump(exclude_unset=True).items():
         setattr(existing, key, value)
 
     await db.flush()
     await db.refresh(existing)
     return existing
-
 
 @app.delete("/tenants/{tenant_id}", status_code=204)
 async def delete_tenant(

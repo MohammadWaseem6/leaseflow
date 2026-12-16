@@ -27,31 +27,32 @@ import { ALL, DEFAULT_TEMPLATE, type View } from '@/components/dashboard/config'
 import { daysUntil } from '@/components/dashboard/utils'
 import useProperties from '@/hooks/useProperties'
 import useTenants from '@/hooks/useTenants'
-
+import { createPayment } from '@/api/payments'
 const DashboardPage = () => {
   const { properties, loading, error, add, remove, edit } = useProperties()
   const [user, setUser] = useState<User | null>(null)
-  
+
   useEffect(() => {
     getMe().then(setUser).catch(console.error)
   }, [])
-  
+
   const {
     tenants,
     loading: tenantsLoading,
     error: tenantError,
     add: addTenant,
     edit: editTenant,
-    remove: removeTenant
+    remove: removeTenant,
+    refetch: refetchTenants
   } = useTenants()
-  
+
   const navigate = useNavigate()
-  
+
   const handleLogout = () => {
     localStorage.removeItem('token')
     navigate('/')
   }
-  
+
   const [view, setView] = useState<View>('overview')
   const [collapsed, setCollapsed] = useState(
     () => typeof window !== 'undefined' && window.innerWidth < 1024
@@ -127,15 +128,22 @@ const DashboardPage = () => {
   }, [tenants, properties])
   const hasTimeline = tenants.some(t => t.lease_start && t.lease_end)
 
-  const togglePaid = (t: Tenant) =>
-    Promise.resolve(
-      editTenant(String(t.id), { rent_paid: !t.rent_paid })
-    ).catch(() => undefined)
+const togglePaid = async (t: Tenant) => {
+  const prop = properties.find(p => String(p.id) === String(t.property_id))
+  const rent = Number(prop?.rent ?? 0)
+  if (!rent) return
+  const month = new Date().toISOString().slice(0, 7) // 'YYYY-MM'
+  await createPayment({ tenant_id: String(t.id), amount: rent, month, method: 'bank' })
+  await refetchTenants()
+}
 
   const h = new Date().getHours()
   const greeting =
     h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'
-  const current = ALL.find(n => n.key === view) || { label: 'My Profile', icon: UserCircleIcon }
+  const current = ALL.find(n => n.key === view) || {
+    label: 'My Profile',
+    icon: UserCircleIcon
+  }
 
   return (
     <div className='dark relative flex min-h-screen w-full bg-[#04100e] text-white bg-[radial-gradient(55%_45%_at_15%_0%,rgba(198,244,50,0.15),transparent),radial-gradient(45%_40%_at_100%_100%,rgba(20,130,115,0.28),transparent)]'>
@@ -262,6 +270,7 @@ const DashboardPage = () => {
                 addTenant={addTenant}
                 editTenant={editTenant}
                 removeTenant={removeTenant}
+                onRefresh={refetchTenants}
               />
             )}
 
@@ -305,7 +314,6 @@ const DashboardPage = () => {
               <ProfileView user={user} onUpdate={setUser} />
             )}
             {/* ------------------------ */}
-
           </motion.div>
         </AnimatePresence>
       </main>

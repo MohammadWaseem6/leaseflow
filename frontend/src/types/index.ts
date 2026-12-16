@@ -6,8 +6,8 @@ export type User = {
 };
 
 export type PropertyType = 'apartment' | 'house' | 'shop';
-
 export type PropertyStatus = 'vacant' | 'occupied' | 'under_maintenance';
+export type PaymentMethod = 'cash' | 'bank' | 'card';
 
 export type Property = {
   id: string;
@@ -35,9 +35,16 @@ export type Payment = {
   id: string;
   tenant_id: string;
   amount: number;
+  month: string;      // 'YYYY-MM', e.g. '2026-12'
+  paid_at: string;    // ISO datetime string
+  method: PaymentMethod;
+};
+
+export type PaymentCreate = {
+  tenant_id: string;
+  amount: number;
   month: string;
-  paid_at: string;
-  method: 'cash' | 'bank' | 'card';
+  method: PaymentMethod;
 };
 
 export type AuthResponse = {

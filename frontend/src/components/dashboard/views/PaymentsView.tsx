@@ -72,15 +72,15 @@ const PaymentsView = ({
               >
                 {t.rent_paid ? 'Paid' : 'Pending'}
               </span>
+              {!t.rent_paid && <RemindButton t={t} template={template} />}
               {!t.rent_paid && (
-                <RemindButton t={t} template={template} />
+                <button
+                  onClick={() => onTogglePaid(t)}
+                  className='rounded-lg border border-white/10 px-2.5 py-1 text-[10px] font-medium text-white/60 transition hover:border-[#c6f432]/50 hover:text-[#c6f432]'
+                >
+                  Mark paid
+                </button>
               )}
-              <button
-                onClick={() => onTogglePaid(t)}
-                className='rounded-lg border border-white/10 px-2.5 py-1 text-[10px] font-medium text-white/60 transition hover:border-[#c6f432]/50 hover:text-[#c6f432]'
-              >
-                {t.rent_paid ? 'Undo' : 'Mark paid'}
-              </button>
             </motion.li>
           ))}
         </ul>
