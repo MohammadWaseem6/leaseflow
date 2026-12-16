@@ -13,9 +13,11 @@ const currentMonth = () => {
 const TenantPayments = ({
   tenant,
   rent,
+  onChanged,
 }: {
   tenant: Tenant
   rent: number
+  onChanged?: () => void
 }) => {
   const { payments, loading, error, loadForTenant, add, remove } = usePayments()
   const [amount, setAmount] = useState('')
@@ -43,6 +45,7 @@ const TenantPayments = ({
     })
     setAmount('')
     setSaving(false)
+    onChanged?.()
   }
 
   return (
@@ -146,7 +149,10 @@ const TenantPayments = ({
                   {new Date(p.paid_at).toLocaleDateString()}
                 </span>
                 <button
-                  onClick={() => remove(p.id, tenant.id)}
+                  onClick={async () => {
+                    await remove(p.id, tenant.id)
+                    onChanged?.()
+                  }}
                   className='rounded px-2 py-0.5 text-[10px] text-white/50 hover:bg-rose-500/15 hover:text-rose-300'
                 >
                   Remove

@@ -1,12 +1,15 @@
-import { useParams, Link } from 'react-router-dom';
-import useProperties from '../hooks/useProperties';
-import useTenants from '../hooks/useTenants';
-import TenantForm from '../components/tenants/TenantForm';
-import TenantList from '../components/tenants/TenantList';
+import { useEffect, useState } from 'react'
+import { useParams, Link } from 'react-router-dom'
+import useProperties from '../hooks/useProperties'
+import useTenants from '../hooks/useTenants'
+import TenantForm from '../components/tenants/TenantForm'
+import TenantList from '../components/tenants/TenantList'
+import { getAllPayments } from '../api/payments'
+import type { Payment } from '../types'
 
 const PropertyDetailPage = () => {
-  const { id } = useParams();
-  const { properties, loading, error } = useProperties();
+  const { id } = useParams()
+  const { properties, loading, error } = useProperties()
   const {
     tenants,
     loading: tenantsLoading,
@@ -14,13 +17,28 @@ const PropertyDetailPage = () => {
     add: addTenant,
     edit: editTenant,
     remove: removeTenant,
-  } = useTenants();
+    refetch: refetchTenants,
+  } = useTenants()
 
-  const property = properties.find((p) => p.id === id);
-  const propertyTenants = tenants.filter((t) => t.property_id === id);
+  const [payments, setPayments] = useState<Payment[]>([])
 
-  if (loading) return <p className="p-6">Loading...</p>;
-  if (error) return <p className="p-6 text-red-600">Error: {error}</p>;
+  const loadPayments = async () => {
+    try {
+      setPayments(await getAllPayments())
+    } catch (err) {
+      console.error(err)
+    }
+  }
+
+  useEffect(() => {
+    loadPayments()
+  }, [])
+
+  const property = properties.find((p) => p.id === id)
+  const propertyTenants = tenants.filter((t) => t.property_id === id)
+
+  if (loading) return <p className="p-6">Loading...</p>
+  if (error) return <p className="p-6 text-red-600">Error: {error}</p>
 
   if (!property) {
     return (
@@ -30,10 +48,10 @@ const PropertyDetailPage = () => {
           ← Back to dashboard
         </Link>
       </div>
-    );
+    )
   }
 
-  const scoped = [property];
+  const scoped = [property]
 
   return (
     <div className="max-w-7xl mx-auto p-6">
@@ -63,12 +81,17 @@ const PropertyDetailPage = () => {
         <TenantList
           tenants={propertyTenants}
           properties={scoped}
+          payments={payments}
           onEdit={editTenant}
           onRemove={removeTenant}
+          onRefresh={async () => {
+            await refetchTenants()
+            await loadPayments()
+          }}
         />
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default PropertyDetailPage;
+export default PropertyDetailPage
