@@ -320,5 +320,4 @@ const togglePaid = async (t: Tenant) => {
     </div>
   )
 }
-
 export default DashboardPage
