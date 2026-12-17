@@ -2,7 +2,7 @@
 
 Property management for small landlords — track properties, tenants, rent, and lease expiries in one dashboard.
 
-**Live demo:** https://leaseflow-pt4f-six.vercel.app  
+**Live demo:** [https://leaseflow-pt4f-six.vercel.app ](https://www.loom.com/share/6e818c0a596749fa965775482e15f585) 
 **API:** https://leaseflow-aghc.onrender.com  
 **API docs:** https://leaseflow-aghc.onrender.com/docs
 
