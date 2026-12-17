@@ -1,23 +1,8 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import {
-  BuildingsIcon,
-  CheckCircleIcon,
-  PhoneIcon,
-  UserIcon
-} from '@phosphor-icons/react'
-import DatePicker, {
-  addDaysISO,
-  addMonthsISO,
-  parseISO
-} from '@/components/ui/DatePicker'
-import {
-  ErrorBanner,
-  Field,
-  IconInput,
-  SubmitButton,
-  inputCls
-} from '@/components/ui/form-kit'
+import { CheckCircleIcon, PhoneIcon, UserIcon } from '@phosphor-icons/react'
+import DatePicker, { addDaysISO, addMonthsISO, parseISO } from '@/components/ui/DatePicker'
+import { ErrorBanner, Field, IconInput, SubmitButton } from '@/components/ui/form-kit'
 import type { Property, Tenant } from '@/types'
 
 const QUICK = [
@@ -25,6 +10,9 @@ const QUICK = [
   { label: '1 year', months: 12 },
   { label: '2 years', months: 24 }
 ]
+
+const show = (iso: string) =>
+  iso ? parseISO(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: '2-digit' }) : '—'
 
 /**
  * Add mode:   <TenantForm properties={properties} onSubmit={add} />
@@ -44,9 +32,9 @@ const TenantForm = ({
   onDone?: () => void
 }) => {
   const editing = !!initialData
-  const [propertyId, setPropertyId] = useState(
-    initialData?.property_id ?? String(properties[0]?.id ?? '')
-  )
+  const [chosen, setPropertyId] = useState(String(initialData?.property_id ?? ''))
+  // falls back to the first property, even if the list loads after the form
+  const propertyId = chosen || String(properties[0]?.id ?? '')
   const [name, setName] = useState(initialData?.name ?? '')
   const [phone, setPhone] = useState(initialData?.phone ?? '')
   const [leaseStart, setLeaseStart] = useState(initialData?.lease_start ?? '')
@@ -54,33 +42,23 @@ const TenantForm = ({
   const [rentPaid, setRentPaid] = useState(initialData?.rent_paid ?? false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [errors, setErrors] = useState<{
-    property?: string
-    name?: string
-    phone?: string
-    start?: string
-    end?: string
-  }>({})
+  const [errors, setErrors] = useState<{ property?: string; name?: string; phone?: string; start?: string; end?: string }>({})
   const [added, setAdded] = useState(false)
 
-  const days =
-    leaseStart && leaseEnd
-      ? Math.round(
-          (parseISO(leaseEnd).getTime() - parseISO(leaseStart).getTime()) /
-            86400000
-        ) + 1
-      : 0
+  const property = properties.find(p => String(p.id) === propertyId)
+  const days = leaseStart && leaseEnd
+    ? Math.round((parseISO(leaseEnd).getTime() - parseISO(leaseStart).getTime()) / 86400000) + 1
+    : 0
+  const done = [propertyId, name.trim(), phone.replace(/\D/g, '').length >= 9, leaseStart, leaseEnd].filter(Boolean).length
 
   const handleSubmit = async () => {
     const e: typeof errors = {}
     if (!propertyId) e.property = 'Choose a property'
     if (name.trim() === '') e.name = 'Name is required'
-    if (phone.replace(/\D/g, '').length < 9)
-      e.phone = 'Enter a valid phone number'
+    if (phone.replace(/\D/g, '').length < 9) e.phone = 'Enter a valid phone number'
     if (!leaseStart) e.start = 'Lease start is required'
     if (!leaseEnd) e.end = 'Lease end is required'
-    else if (leaseStart && leaseEnd <= leaseStart)
-      e.end = 'End date must be after the start date'
+    else if (leaseStart && leaseEnd <= leaseStart) e.end = 'End date must be after the start date'
     setErrors(e)
     if (Object.keys(e).length) return
 
@@ -107,186 +85,110 @@ const TenantForm = ({
         setTimeout(() => setAdded(false), 2500)
       }
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : editing
-          ? 'Failed to save changes'
-          : 'Failed to add tenant'
-      )
+      setError(err instanceof Error ? err.message : editing ? 'Failed to save changes' : 'Failed to add tenant')
     } finally {
       setSaving(false)
     }
   }
 
+  const step = 'mb-3 flex items-center gap-2 text-sm font-bold'
+  const dot = 'grid h-6 w-6 place-items-center rounded-full bg-[#7c5cff] text-xs'
+
   return (
-    <div
-      className={`space-y-5 text-white ${
-        embedded ? '' : 'rounded-xl border border-white/10 bg-black/20 p-5'
-      }`}
-    >
-      <div className='flex items-start justify-between gap-3'>
-        <div>
-          <h3 className='text-base font-semibold'>
-            {editing ? 'Edit tenant' : 'Add tenant'}
-          </h3>
-          <p className='text-[12px] text-white/45'>
-            {editing
-              ? 'Update details, lease dates or payment status'
-              : 'Add a tenant to a property'}
-          </p>
+    <div className={`@container text-white ${embedded ? '' : 'rounded-[2rem] border border-white/10 bg-[#14162a] p-4 shadow-2xl'}`}>
+      <div className='grid gap-6 @2xl:grid-cols-[17rem_1fr]'>
+        {/* live lease pass */}
+        <aside className='self-start overflow-hidden rounded-3xl bg-gradient-to-br from-[#c6f432] to-[#5eead4] text-[#10131f] @2xl:sticky @2xl:top-24'>
+          <div className='p-5'>
+            <p className='text-xs font-bold'>{editing ? 'Edit lease pass' : 'New lease pass'}</p>
+            <p className='mt-6 break-words text-3xl font-black leading-tight tracking-tight'>{name || 'Tenant name'}</p>
+            <p className='mt-1 font-semibold'>{property?.name ?? 'No property yet'}</p>
+            <p className='text-sm'>{phone || 'Phone number'}</p>
+          </div>
+          <div className='border-t-2 border-dashed border-[#10131f]/30 p-5'>
+            <div className='flex justify-between text-sm font-bold'>
+              <span>{show(leaseStart)}</span><span>→</span><span>{show(leaseEnd)}</span>
+            </div>
+            <p className='mt-1 text-xs'>{days > 0 ? `${Math.round(days / 30.44)} months, ${days} days` : 'Choose lease dates'}</p>
+            <motion.p key={String(rentPaid)} initial={{ scale: 1.6, rotate: -20, opacity: 0 }} animate={{ scale: 1, rotate: -6, opacity: 1 }} className='mt-4 inline-block rounded-lg border-2 border-[#10131f] px-3 py-1 text-sm font-black'>
+              {rentPaid ? 'PAID' : 'PENDING'}
+            </motion.p>
+          </div>
+          <div className='h-2 bg-[#10131f]/20'>
+            <motion.div animate={{ width: `${done * 20}%` }} className='h-full bg-[#10131f]' />
+          </div>
+        </aside>
+
+        <div className='space-y-6'>
+          <section>
+            <h3 className={step}><span className={dot}>1</span> Pick a property</h3>
+            <div className='flex max-h-36 flex-wrap gap-2 overflow-y-auto'>
+              {properties.length === 0 && <p className='text-sm text-white/50'>Add a property first.</p>}
+              {properties.map(p => (
+                <button key={p.id} type='button' aria-pressed={String(p.id) === propertyId} onClick={() => setPropertyId(String(p.id))}
+                  className={`rounded-2xl border px-4 py-2 text-sm font-semibold transition hover:-translate-y-0.5 ${String(p.id) === propertyId ? 'border-[#c6f432] bg-[#c6f432] text-black' : 'border-white/15 text-white/70'}`}>
+                  {p.name}
+                </button>
+              ))}
+            </div>
+            {errors.property && <p className='mt-2 text-xs text-rose-400'>{errors.property}</p>}
+          </section>
+
+          <section>
+            <h3 className={step}><span className={dot}>2</span> Who is moving in?</h3>
+            <div className='grid gap-4 @md:grid-cols-2'>
+              <Field label='Tenant name' htmlFor='tenant-name' error={errors.name}>
+                <IconInput id='tenant-name' icon={UserIcon} value={name} invalid={!!errors.name} onChange={e => setName(e.target.value)} placeholder='e.g. Ahmed Ali' />
+              </Field>
+              <Field label='Phone' htmlFor='tenant-phone' hint='Used for WhatsApp reminders' error={errors.phone}>
+                <IconInput id='tenant-phone' icon={PhoneIcon} inputMode='tel' value={phone} invalid={!!errors.phone} onChange={e => setPhone(e.target.value)} placeholder='0501234567' />
+              </Field>
+            </div>
+          </section>
+
+          <section>
+            <h3 className={step}><span className={dot}>3</span> Lease and rent</h3>
+            <div className='grid gap-4 @md:grid-cols-2'>
+              <Field label='Lease start' htmlFor='lease-start' error={errors.start}>
+                <DatePicker id='lease-start' value={leaseStart} invalid={!!errors.start} placeholder='Select start date'
+                  onChange={v => {
+                    setLeaseStart(v)
+                    if (leaseEnd && v && leaseEnd <= v) setLeaseEnd('')
+                  }} />
+              </Field>
+              <Field label='Lease end' htmlFor='lease-end' error={errors.end}>
+                <DatePicker id='lease-end' value={leaseEnd} invalid={!!errors.end} placeholder='Select end date' min={leaseStart ? addDaysISO(leaseStart, 1) : undefined} onChange={setLeaseEnd} />
+              </Field>
+            </div>
+            <div className='mt-3 grid grid-cols-3 gap-2'>
+              {QUICK.map(q => (
+                <button key={q.label} type='button' disabled={!leaseStart} onClick={() => setLeaseEnd(addDaysISO(addMonthsISO(leaseStart, q.months), -1))}
+                  className='rounded-2xl bg-white/5 py-2 text-xs font-semibold transition hover:bg-[#7c5cff] disabled:opacity-30 disabled:hover:bg-white/5'>
+                  {q.label}
+                </button>
+              ))}
+            </div>
+            <div role='radiogroup' aria-label='Rent this month' className='mt-3 grid grid-cols-2 gap-1 rounded-2xl bg-black/30 p-1'>
+              {[false, true].map(v => (
+                <button key={String(v)} type='button' role='radio' aria-checked={rentPaid === v} onClick={() => setRentPaid(v)}
+                  className={`rounded-xl py-2.5 text-sm font-bold transition ${rentPaid !== v ? 'text-white/50' : v ? 'bg-[#c6f432] text-black' : 'bg-amber-300 text-black'}`}>
+                  {v ? 'Rent paid' : 'Rent pending'}
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <ErrorBanner message={error} />
+          <AnimatePresence>
+            {added && (
+              <motion.p role='status' initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className='flex items-center gap-2 text-sm font-semibold text-[#c6f432]'>
+                <CheckCircleIcon size={18} weight='fill' /> Tenant added
+              </motion.p>
+            )}
+          </AnimatePresence>
+          <SubmitButton saving={saving} onClick={handleSubmit} label={editing ? 'Save changes' : 'Add tenant'} savingLabel={editing ? 'Saving...' : 'Adding...'} />
         </div>
-        <AnimatePresence>
-          {added && (
-            <motion.span
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              className='flex items-center gap-1.5 rounded-full bg-[#c6f432]/15 px-3 py-1 text-[11px] font-medium text-[#c6f432]'
-            >
-              <CheckCircleIcon size={14} weight='fill' /> Tenant added
-            </motion.span>
-          )}
-        </AnimatePresence>
       </div>
-
-      <Field label='Property' htmlFor='tenant-property' error={errors.property}>
-        <div className='relative'>
-          <BuildingsIcon
-            size={16}
-            className='pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-white/35'
-          />
-          <select
-            id='tenant-property'
-            value={propertyId}
-            onChange={e => setPropertyId(e.target.value)}
-            className={`${inputCls} pl-9`}
-          >
-            {properties.length === 0 && <option value=''>No properties</option>}
-            {properties.map(p => (
-              <option key={p.id} value={String(p.id)} className='bg-[#0a1a18]'>
-                {p.name}
-              </option>
-            ))}
-          </select>
-        </div>
-      </Field>
-
-      <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
-        <Field label='Tenant name' htmlFor='tenant-name' error={errors.name}>
-          <IconInput
-            id='tenant-name'
-            icon={UserIcon}
-            value={name}
-            invalid={!!errors.name}
-            onChange={e => setName(e.target.value)}
-            placeholder='e.g. Ahmed Ali'
-          />
-        </Field>
-        <Field
-          label='Phone'
-          htmlFor='tenant-phone'
-          hint='Used for WhatsApp reminders'
-          error={errors.phone}
-        >
-          <IconInput
-            id='tenant-phone'
-            icon={PhoneIcon}
-            inputMode='tel'
-            value={phone}
-            invalid={!!errors.phone}
-            onChange={e => setPhone(e.target.value)}
-            placeholder='0501234567'
-          />
-        </Field>
-      </div>
-
-      <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
-
-        <Field label='Lease start' htmlFor='lease-start' error={errors.start}>
-          <DatePicker
-            id='lease-start'
-            value={leaseStart}
-            invalid={!!errors.start}
-            placeholder='Select start date'
-            onChange={v => {
-              setLeaseStart(v)
-              if (leaseEnd && v && leaseEnd <= v) setLeaseEnd('')
-            }}
-          />
-        </Field>
-        <Field label='Lease end' htmlFor='lease-end' error={errors.end}>
-          <DatePicker
-            id='lease-end'
-            value={leaseEnd}
-            invalid={!!errors.end}
-            placeholder='Select end date'
-            min={leaseStart ? addDaysISO(leaseStart, 1) : undefined}
-            onChange={setLeaseEnd}
-          />
-        </Field>
-      </div>
-
-      <div className='flex flex-wrap items-center gap-2'>
-        <span className='text-[11px] text-white/40'>Quick end date:</span>
-        {QUICK.map(q => (
-          <button
-            key={q.label}
-            type='button'
-            disabled={!leaseStart}
-            onClick={() =>
-              setLeaseEnd(addDaysISO(addMonthsISO(leaseStart, q.months), -1))
-            }
-            className='rounded-full border border-white/10 px-2.5 py-0.5 text-[11px] text-white/60 transition-colors hover:border-[#c6f432]/50 hover:text-[#c6f432] disabled:cursor-not-allowed disabled:opacity-30'
-          >
-            {q.label}
-          </button>
-        ))}
-        {days > 0 && (
-          <span className='ml-auto text-[11px] text-white/45'>
-            Lease length:{' '}
-            <b className='text-white'>{Math.round(days / 30.44)} months</b> (
-            {days} days)
-          </span>
-        )}
-      </div>
-
-      <button
-        type='button'
-        role='switch'
-        aria-checked={rentPaid}
-        onClick={() => setRentPaid(p => !p)}
-        className='flex w-full items-center justify-between rounded-lg border border-white/10 bg-black/25 px-3 py-2.5 text-left transition hover:border-white/20'
-      >
-        <span>
-          <span className='block text-[13px] font-medium'>
-            Rent paid this month
-          </span>
-          <span className='block text-[11px] text-white/40'>
-            Mark if this tenant has already paid
-          </span>
-        </span>
-        <span
-          className={`flex h-5 w-9 items-center rounded-full p-0.5 transition-colors ${
-            rentPaid ? 'justify-end bg-[#c6f432]' : 'justify-start bg-white/15'
-          }`}
-        >
-          <motion.i
-            layout
-            transition={{ type: 'spring', stiffness: 500, damping: 32 }}
-            className='h-4 w-4 rounded-full bg-black'
-          />
-        </span>
-      </button>
-
-      <ErrorBanner message={error} />
-
-      <SubmitButton
-        saving={saving}
-        onClick={handleSubmit}
-        label={editing ? 'Save changes' : 'Add tenant'}
-        savingLabel={editing ? 'Saving...' : 'Adding...'}
-      />
     </div>
   )
 }
