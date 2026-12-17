@@ -721,7 +721,7 @@ function Parallax () {
 
 /* save your screenshot as src/assets/images/dashboard.png (or .jpg) */
 const SHOT = Object.values(
-  import.meta.glob('/src/assets/images/Dashboard.{png,jpg,jpeg,webp}', {
+  import.meta.glob('/src/assets/images/dashboard.{png,jpg,jpeg,webp}', {
     eager: true,
     import: 'default'
   })
